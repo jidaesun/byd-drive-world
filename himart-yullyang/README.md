@@ -1,20 +1,12 @@
-# 롯데하이마트 율량점 구독존 안내 페이지
+# 율량 구독 상담소 · 롯데하이마트 율량점
 
-덕천점 구독존 페이지(deokcheon-subzone-guide)를 그대로 가져와 율량점 정보로 바꾼 정적 페이지입니다.
-Vercel에서 Root Directory를 `himart-yullyang`로 지정하면 빌드 없이 배포됩니다.
+정적 페이지(빌드 없음). Render Static Site: Root Directory `himart-yullyang`, Build Command `echo ok`, Publish Directory `.`
 
-## 배포 전에 바꿀 값 (index.html에서 찾아 바꾸기)
-| 찾을 값 | 바꿀 내용 |
-|---|---|
-| ~~카카오톡 채널~~ | 반영 완료: `https://pf.kakao.com/_xbfUtxl/chat` |
-| ~~네이버 예약~~ | 사용 안 함: 상담 버튼은 모두 카톡 채팅방으로 연결 |
-| `https://YULLYANG-SITE.vercel.app/` | 배포 후 실제 주소 (canonical, og:url, og:image) |
-| `매장 문의 (043-218-6677)` | 실제 영업시간 |
+## 고칠 곳 (index.html 아래쪽 `<script>` 맨 위)
+- `KAKAO` : 카톡 채널 채팅 주소
+- `MODELS` : 구독 모델 목록 (품목 탭 · 판매 1위 · 월 구독료 · 구좌 · 제휴카드 금액 · 관리 서비스). 이미지는 `img/` 폴더에 넣고 파일명만 적기
+- `WATER` : 정수기 표
+- 영업시간 : `방문 전 전화로 확인해 주세요` 문구를 검색해서 교체
+- 배포 주소가 `https://yullyang-subzone-guide.onrender.com` 이 아니면 `<head>`의 canonical·og 주소 3곳 교체
 
-## 내용 확인 필요 (덕천점 기준 문구)
-- 상단 띠/01 섹션의 12월 행사(갤럭시 S26 0원, 정수기 행사)
-- 인기 모델·구독료·구좌 수, 정수기 쿠쿠 전용 모델 30만 원
-- 중고폰 매입 최대 94만 원(덕천점 안내 기준이었음)
-- 가전수리 올케어 "자세히 보기" 버튼 → 현재 카톡 문의로 연결
-
-카톡 공유 미리보기 이미지는 `og.png` (원본: `og-src.html`, 브라우저로 열어 1200×630 캡처).
+공유 미리보기 이미지 `og.png`는 `og-src.html`을 1200×630으로 캡처한 것.
