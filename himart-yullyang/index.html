@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://yullyang-subzone-guide.onrender.com/">
 <meta property="og:title" content="우리 집 가전, 한 달에 얼마면 될까? | 율량 구독 상담소">
 <meta property="og:description" content="하루 560원부터 · 구독 지원금 최대 576만 원 · 카톡으로 최저 구독료 견적 받기 | 롯데하이마트 율량점">
-<meta property="og:image" content="https://yullyang-subzone-guide.onrender.com/og.png">
+<meta property="og:image" content="https://yullyang-subzone-guide.onrender.com/og.png?v=xmas">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F2EC">
@@ -22,6 +22,7 @@
   --bg:#F6F2EC; --card:#FFFFFF; --ink:#1F1D22; --ink2:#47434B; --mute:#8A848C; --line:#E8E2DA;
   --accent:#E3141B; --accent-dk:#B80F15; --accent-bg:#FDECEC;
   --mint:#E4F3EE; --mint-ink:#16715A; --sky:#E6EEFB; --sky-ink:#2A55A8; --sun:#FFF3D6; --sun-ink:#8A5A00;
+  --pine:#0E3B2C; --pine2:#165A43; --gold:#E8B94A; --gold2:#FFE9A8;
   --r:22px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,12 +48,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* 히어로 */
-.hero{padding:18px 0 8px}
-.hero__loc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-bg);padding:6px 10px;border-radius:8px}
+.hero{position:relative;margin-top:6px;padding:40px 18px 22px;border-radius:30px;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 80% at 85% 0%,#1F6E52 0%,transparent 60%),radial-gradient(90% 70% at 0% 100%,#12503B 0%,transparent 65%),var(--pine)}
+.hero>*{position:relative;z-index:2}
+.snow{position:absolute!important;inset:0;width:100%;height:100%;z-index:1!important;pointer-events:none}
+.lights{position:absolute!important;left:-6px;right:-6px;top:0;height:34px;display:flex;justify-content:space-between;padding:0 4px;z-index:3!important}
+.lights::before{content:"";position:absolute;left:0;right:0;top:-14px;height:28px;border-bottom:1.5px solid rgba(255,255,255,.25);border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{position:relative;width:9px;height:14px;border-radius:50% 50% 45% 45%;margin-top:10px;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:bulb 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.lights i::before{content:"";position:absolute;left:2px;top:-3px;width:5px;height:4px;border-radius:1px;background:#3b4a43}
+.lights i:nth-child(odd){margin-top:15px}
+.lights i:nth-child(4n+1){--c:#FF4D4D}.lights i:nth-child(4n+2){--c:#FFD54A}.lights i:nth-child(4n+3){--c:#5BE38F}.lights i:nth-child(4n){--c:#7FC8FF}
+@keyframes bulb{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.6);box-shadow:0 0 2px 0 var(--c)}}
+.shine-text{background:linear-gradient(100deg,var(--gold) 0%,var(--gold2) 22%,var(--gold) 44%,#C9902A 70%,var(--gold) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:goldflow 3.2s linear infinite}
+@keyframes goldflow{to{background-position:-220% 0}}
+.spark{position:absolute;width:14px;height:14px;pointer-events:none;animation:twinkle 2.4s ease-in-out infinite}
+.spark::before,.spark::after{content:"";position:absolute;left:50%;top:50%;background:var(--gold2);border-radius:2px;transform:translate(-50%,-50%)}
+.spark::before{width:2px;height:100%}.spark::after{width:100%;height:2px}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.hero__loc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--gold2);background:rgba(255,255,255,.1);border:1px solid rgba(232,185,74,.45);padding:6px 10px;border-radius:999px}
 .hero__loc svg{width:13px;height:13px;fill:currentColor}
 .hero h1{margin-top:14px;font-size:clamp(30px,8.4vw,40px);line-height:1.22;font-weight:800;letter-spacing:-.045em}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero__lead{margin-top:12px;font-size:15.5px;color:var(--ink2)}
+.hero h1 em{font-style:normal}
+.hero__lead{margin-top:12px;font-size:15.5px;color:#D3E6DC}
 .tag{position:relative;margin-top:22px;background:var(--card);border-radius:var(--r);padding:20px 18px 18px 26px;display:grid;grid-template-columns:1fr 116px;gap:8px;align-items:end;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(60,40,20,.25);overflow:hidden}
 .tag__k{font-size:13px;font-weight:600;color:var(--mute)}
 .tag__v{margin-top:2px;font-size:44px;font-weight:850;line-height:1.05}
@@ -60,20 +77,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tag__s{margin-top:8px;font-size:13px;color:var(--ink2)}
 .tag__s b{color:var(--accent)}
 .tag img{width:116px;height:124px;object-fit:contain;justify-self:end}
-.tag::before{content:"";position:absolute;left:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg)}
+.tag::before{content:"";position:absolute;left:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--pine)}
+.tag__rb{position:absolute;right:-34px;top:14px;transform:rotate(38deg);background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 40px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tag{color:var(--ink)}
 .cta{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:16px;font-size:16px;font-weight:800;letter-spacing:-.02em;transition:transform .12s}
 .btn:active{transform:scale(.97)}
 .btn svg{width:20px;height:20px;flex:none}
-.btn--kakao{background:var(--accent);color:#fff}
+.btn--kakao{position:relative;overflow:hidden;background:var(--accent);color:#fff}
+.btn--kakao::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3.4s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
 .btn--kakao svg{fill:#fff}
-.btn--line{background:#fff;border:1.5px solid var(--ink);padding:0 18px}
+.btn--line{background:#fff;border:1.5px solid #fff;padding:0 18px;color:var(--pine)}
 .btn--line svg{fill:var(--ink)}
-.hero__fine{margin-top:10px;font-size:12px;color:var(--mute)}
+.hero__fine{margin-top:10px;font-size:12px;color:#9DBEAF}
 
 /* 섹션 */
 .sec{padding:44px 0 4px}
-.sec__k{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.sec__k{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.sec__k::before{content:"";width:12px;height:12px;flex:none;background:var(--gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle2 2.2s ease-in-out infinite}
+@keyframes twinkle2{0%,100%{transform:scale(.7) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(90deg);opacity:1}}
 .sec h2{margin-top:6px;font-size:25px;line-height:1.3;font-weight:800;letter-spacing:-.04em}
 .sec__d{margin-top:8px;font-size:14.5px;color:var(--ink2)}
 .box{background:var(--card);border-radius:var(--r);padding:20px 18px}
@@ -83,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 영수증 혜택 */
 .rcpt{position:relative;margin-top:18px;background:#fff;padding:22px 20px 24px;border-radius:6px 6px 0 0;filter:drop-shadow(0 10px 18px rgba(60,40,20,.12))}
 .rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 8px 12px,transparent 7.5px,#fff 8px) -8px 0/16px 12px repeat-x}
-.rcpt__h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:13px;font-weight:700}
+.rcpt__h{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:13px;font-weight:700}
 .rcpt__h span{color:var(--mute);font-weight:500;font-size:12px}
 .rcpt ul{list-style:none}
 .rcpt li{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
@@ -98,9 +121,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 이달 소식 */
 .news{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .news__c{border-radius:var(--r);padding:16px 14px 0;display:flex;flex-direction:column;overflow:hidden;min-height:230px}
-.news__c--a{background:var(--sky)}.news__c--b{background:var(--mint)}
+.news__c--a{background:#FBE7E4}.news__c--b{background:#E2F0E8}
 .news__c p{font-size:12px;font-weight:800}
-.news__c--a p{color:var(--sky-ink)}.news__c--b p{color:var(--mint-ink)}
+.news__c--a p{color:var(--accent-dk)}.news__c--b p{color:var(--pine2)}
 .news__c h3{margin-top:6px;font-size:17px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
 .news__c h3 b{display:block;font-size:28px}
 .news__c span{margin-top:4px;font-size:12px;color:var(--ink2)}
@@ -152,7 +175,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .eq__c small{display:block;font-size:11.5px;color:var(--mute);line-height:1.35}
 .eq__c b{display:block;margin-top:4px;font-size:24px;font-weight:850}
 .eq__c b i{font-style:normal;font-size:13px}
-.eq__c--t{background:var(--ink);color:#fff}.eq__c--t small{color:#bdb6c0}.eq__c--t b{color:#FFD24D}
+.eq__c--t{background:var(--pine);color:#fff}.eq__c--t small{color:#bdb6c0}.eq__c--t b{color:var(--gold)}
 .eq__o{font-size:20px;font-weight:800;color:var(--mute)}
 .telco{display:flex;gap:6px;margin-top:10px}
 .telco span{flex:1;text-align:center;font-size:12.5px;font-weight:800;padding:8px 0;border-radius:10px;background:#fff;border:1px solid var(--line)}
@@ -216,7 +239,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .acc ul{padding:0 0 16px 16px;font-size:13px;color:var(--ink2);line-height:1.65}
 
 /* 매장 */
-.store{margin-top:16px;background:var(--ink);color:#fff;border-radius:var(--r);padding:22px 18px}
+.store{position:relative;overflow:hidden;margin-top:16px;background:var(--pine);color:#fff;border-radius:var(--r);padding:22px 18px}
 .store h3{font-size:19px;font-weight:800}
 .store dl{margin-top:14px}
 .store dl div{display:flex;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px}
@@ -235,13 +258,13 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
 .bar.on{transform:none}
 .bar__in{max-width:488px;margin:0 auto;display:grid;grid-template-columns:1fr 104px;gap:8px}
 .bar .btn{height:54px;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
-.bar .btn--tel{background:var(--ink);color:#fff}
+.bar .btn--tel{background:var(--pine);color:#fff}
 .bar .btn--tel svg{fill:#fff}
 
 /* 등장 효과 */
 .js .up{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
 .js .up.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .up{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.js .up{opacity:1;transform:none;transition:none}.lights i,.shine-text,.spark,.sec__k::before,.btn--kakao::after{animation:none!important}.spark{opacity:.8}}
 @media (min-width:700px){.page,.nav{max-width:560px}}
 </style>
 </head>
@@ -260,11 +283,15 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
 <main class="page">
 
   <section class="hero">
-    <span class="hero__loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>청주 율량동 · 율량 구독 상담소</span>
-    <h1>우리 집 가전,<br>한 달에 <em>얼마면</em><br>될까요?</h1>
-    <p class="hero__lead">사는 대신 구독으로. 쓰고 있는 가전만 알려 주시면<br>율량점이 가장 낮은 구독료로 맞춰 드려요.</p>
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="spark" style="right:22px;top:58px"></span><span class="spark" style="right:70px;top:120px;animation-delay:.8s;width:10px;height:10px"></span><span class="spark" style="left:58%;top:200px;animation-delay:1.5s"></span>
+    <span class="hero__loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>크리스마스 구독 상담 · 청주 율량동</span>
+    <h1>우리 집 가전,<br>한 달에 <em class="shine-text">얼마면</em><br>될까요?</h1>
+    <p class="hero__lead">올 크리스마스, 우리 집에 새 가전을 선물하세요.<br>쓰고 있는 가전만 알려 주시면 가장 낮은 구독료로 맞춰 드려요.</p>
 
     <div class="tag up">
+      <span class="tag__rb">GIFT</span>
       <div>
         <p class="tag__k">구독료, 하루로 나누면</p>
         <p class="tag__v num">560<small>원부터</small></p>
@@ -294,7 +321,7 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
     <p class="sec__k">혜택 영수증</p>
     <h2>하나씩 바꿔도 좋고,<br>묶으면 더 커져요</h2>
     <div class="rcpt up">
-      <div class="rcpt__h">율량 구독 상담소 <span>항목별 최대 금액</span></div>
+      <div class="rcpt__h">율량 구독 상담소 · Merry Christmas <span>항목별 최대 금액</span></div>
       <ul class="num">
         <li class="hi"><span class="l">구독 지원금<small>Hi구독 플러스 8구좌</small></span><i class="dot"></i><b class="v">576만 원</b></li>
         <li><span class="l">인터넷·TV 결합<small>인터넷+TV+휴대폰</small></span><i class="dot"></i><b class="v">142만 원</b></li>
@@ -446,6 +473,7 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
     <p class="sec__k">매장 안내</p>
     <h2>율량동에서<br>만나요</h2>
     <div class="store">
+      <span class="spark" style="right:20px;top:18px"></span><span class="spark" style="right:52px;top:44px;animation-delay:1s;width:9px;height:9px"></span>
       <h3>롯데하이마트 율량점</h3>
       <dl>
         <div><dt>주소</dt><dd>충북 청주시 청원구 주성로 158 (율량동)</dd></div>
@@ -564,6 +592,24 @@ function onScroll(){
   navs.forEach(function(a,i){a.classList.toggle("on",i===idx)});
 }
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* 히어로 눈 */
+(function(){
+  var cv=document.getElementById("snow"); if(!cv||!cv.getContext)return;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var ctx=cv.getContext("2d"),W,H,dpr=Math.min(2,window.devicePixelRatio||1),F=[],run=true;
+  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  for(var i=0;i<70;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,s:Math.random()*.6+.35,w:Math.random()*6.28,o:Math.random()*.5+.45});
+  new IntersectionObserver(function(e){run=e[0].isIntersecting;if(run)requestAnimationFrame(tick)}).observe(cv);
+  function tick(){
+    if(!run)return; ctx.clearRect(0,0,W,H);
+    for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.4;
+      if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
+      ctx.globalAlpha=f.o;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle="#fff";ctx.fill()}
+    requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
