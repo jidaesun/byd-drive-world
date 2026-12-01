@@ -2,237 +2,793 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>롯데하이마트 율량점 플친</title>
-<meta name="description" content="롯데하이마트 율량점 카카오톡 채널을 추가하고 플친 전용 쿠폰, 행사 소식, 1:1 상담을 가장 먼저 받아보세요.">
-<!-- 카카오톡 링크 미리보기(공유 카드)용 -->
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>구독존 안내 | 롯데하이마트 율량점</title>
+<meta name="description" content="청주 율량동 구독·렌탈 상담. 가전 구독·정수기·인터넷·휴대폰을 한 매장에서, 구독 지원금 최대 576만 원(Hi구독 플러스 8구좌 기준). 롯데하이마트 율량점 안내.">
+<link rel="canonical" href="https://YULLYANG-SITE.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="롯데하이마트 율량점 | 카톡 플친 추가하고 혜택 받기">
-<meta property="og:description" content="플친 전용 쿠폰 · 이달의 행사 · 1:1 가전 상담을 카톡으로 먼저 받아보세요.">
-<meta property="og:image" content="og-image.png"><!-- TODO: 1200x630 이미지를 올리고 배포 주소 기준 절대경로로 바꾸세요 -->
-<meta name="theme-color" content="#e60012">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta property="og:site_name" content="롯데하이마트 율량점">
+<meta property="og:url" content="https://YULLYANG-SITE.vercel.app/">
+<meta property="og:title" content="하이마트 구독존 | 구독 지원금 최대 576만 원">
+<meta property="og:description" content="청주 율량동 · 가전 구독·정수기·인터넷·휴대폰을 한 매장에서 · 롯데하이마트 율량점">
+<meta property="og:image" content="https://YULLYANG-SITE.vercel.app/og.png?v=2">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="kit/ci/symbol_red.svg">
+<link rel="stylesheet" href="kit/fonts.css">
 <style>
-  :root{
-    --red:#e60012; --red-dark:#b8000e; --red-soft:#fff1f2;
-    --kakao:#fee500; --kakao-ink:#191600;
-    --ink:#16181d; --sub:#5b6170; --line:#e7e8ec; --bg:#f5f6f8; --card:#ffffff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);
-       line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:560px;margin:0 auto;background:var(--card);min-height:100vh;padding-bottom:96px;box-shadow:0 0 0 1px var(--line)}
+:root{--red:#ED1C24;--redT:#C8161D;--ink:#231F20;--ink2:#3B3638;--sub:#5F5A5C;--line:#E3E0DD;--soft:#F6F5F3;--soft2:#EFEDEA;--num:"Gmarket Sans",Pretendard,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;touch-action:pan-x pan-y;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;line-height:1.55;letter-spacing:-.022em;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+.w{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--num);font-weight:700;letter-spacing:-.02em}
 
-  /* 상단바 */
-  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-       padding:12px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em}
-  .brand i{width:26px;height:26px;border-radius:7px;background:var(--red);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
-  .brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:2px}
-  .top a.mini{font-size:13px;font-weight:700;background:var(--kakao);color:var(--kakao-ink);padding:7px 12px;border-radius:999px}
+/* 머리 띠 */
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;height:54px}
+.bar img{height:22px}
+.bar span{font-size:13px;font-weight:700;color:var(--ink2);border-left:1px solid var(--line);padding-left:10px;margin-left:10px}
+.bar__l{display:flex;align-items:center}
+.bar a.tel{font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:6px 13px}
 
-  /* 히어로 */
-  .hero{position:relative;overflow:hidden;padding:36px 20px 32px;background:linear-gradient(160deg,var(--red) 0%,#ff3a3a 55%,#ff7a59 100%);color:#fff}
-  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
-  .tag{display:inline-block;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;margin-bottom:14px}
-  .hero h1{font-size:30px;line-height:1.28;font-weight:900;letter-spacing:-.03em}
-  .hero h1 em{font-style:normal;color:var(--kakao)}
-  .hero p{margin-top:12px;font-size:15px;opacity:.92}
-  .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:22px;padding:16px;border-radius:14px;
-       background:var(--kakao);color:var(--kakao-ink);font-weight:900;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .15s}
-  .cta:active{transform:scale(.98)}
-  .cta svg{width:22px;height:22px}
-  .hero .note{margin-top:10px;font-size:12px;opacity:.8;text-align:center}
+/* 히어로 */
+.hero{padding:34px 0 0;border-bottom:1px solid var(--line)}
+.hero__k{display:inline-block;font-size:13px;font-weight:800;color:var(--redT);border:1.5px solid var(--red);border-radius:4px;padding:4px 9px}
+.hero h1{margin-top:14px;font-size:clamp(38px,11vw,60px);font-weight:900;letter-spacing:-.045em;line-height:1.08}
+.hero h1 em{font-style:normal;color:var(--redT)}
+.hero__s{margin-top:14px;font-size:clamp(17px,4.7vw,21px);font-weight:700;line-height:1.45;color:var(--ink2)}
+.hero__s b{color:var(--ink);box-shadow:inset 0 -9px 0 #FFE1E2}
+.stage{margin-top:26px;background:linear-gradient(#fff 0,#fff 58%,var(--soft2) 58%,var(--soft) 100%)}
+.stage .w{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1.6vw,12px);padding-top:6px;padding-bottom:22px}
+.stage img{height:clamp(84px,27vw,190px);width:auto;filter:drop-shadow(0 10px 10px rgba(0,0,0,.14))}
+.stage img.s{height:clamp(60px,19vw,132px)}
+.stage img.t{height:clamp(46px,14vw,100px)}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.facts li{padding:16px 4px 16px 0;border-bottom:1px solid var(--line)}
+.facts li:nth-child(odd){border-right:1px solid var(--line)}
+.facts li:nth-child(even){padding-left:16px}
+.facts small{display:block;font-size:13px;font-weight:600;color:var(--sub)}
+.facts b{display:block;margin-top:2px;font-family:var(--num);font-size:clamp(24px,7vw,32px);line-height:1.2}
+.facts b i{font-style:normal;font-family:Pretendard,sans-serif;font-size:.55em;font-weight:800;margin-left:2px}
+.facts li.hl b{color:var(--redT)}
+.facts u{text-decoration:none;display:block;font-size:12.5px;color:var(--sub);font-weight:500;margin-top:2px}
 
-  /* 섹션 공통 */
-  section.block{padding:32px 20px;border-bottom:8px solid var(--bg)}
-  .eyebrow{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.04em}
-  h2{font-size:22px;font-weight:900;letter-spacing:-.03em;margin:4px 0 16px}
+/* 구역 공통 */
+.sec{padding:52px 0}
+.sec--soft{background:var(--soft)}
+.sec__n{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--redT)}
+.sec__n b{font-family:var(--num);font-size:13px;background:var(--red);color:#fff;border-radius:3px;padding:3px 7px 2px;background:var(--redT)}
+.sec h2{margin-top:10px;font-size:clamp(26px,7.4vw,36px);font-weight:900;letter-spacing:-.045em;line-height:1.22;text-wrap:balance}
+.sec h2 em{font-style:normal;color:var(--redT)}
+.sec__d{margin-top:10px;font-size:16px;color:var(--ink2);font-weight:500}
+.fine{margin-top:16px;font-size:12.5px;color:var(--sub);line-height:1.6}
 
-  /* 혜택 카드 */
-  .benefits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .benefit{background:var(--red-soft);border-radius:14px;padding:16px 14px}
-  .benefit b{display:block;font-size:26px;line-height:1}
-  .benefit h3{font-size:15px;margin-top:10px;font-weight:700}
-  .benefit p{font-size:13px;color:var(--sub);margin-top:4px}
+/* 개요 표 */
+.tbl{margin-top:24px;width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.tbl th,.tbl td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:15.5px;text-align:left;vertical-align:top}
+.tbl th{width:34%;background:var(--soft);font-weight:700;color:var(--ink2)}
+.tbl td b{font-weight:800}
+.tbl td small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.sec--soft .tbl th{background:var(--soft2)}
 
-  /* 행사 */
-  .events{display:flex;flex-direction:column;gap:10px}
-  .event{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px}
-  .event .ico{flex:none;width:52px;height:52px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:26px}
-  .event h3{font-size:15px;font-weight:700}
-  .event p{font-size:13px;color:var(--sub)}
-  .badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:2px 6px;margin-right:4px;vertical-align:2px}
-  .fine{font-size:12px;color:var(--sub);margin-top:12px}
+/* 수리비 비교 */
+.cmp{margin-top:24px;border-top:2px solid var(--ink)}
+.cmp__h,.cmp li{display:grid;grid-template-columns:76px 1fr 78px;gap:12px;align-items:center}
+.cmp__h{padding:10px 0;font-size:12.5px;font-weight:700;color:var(--sub);border-bottom:1px solid var(--line)}
+.cmp__h span:last-child{text-align:right;color:var(--redT)}
+.cmp li{padding:14px 0;border-bottom:1px solid var(--line)}
+.cmp li>b{font-size:16px;font-weight:800}
+.cmp__bar{display:flex;align-items:center;gap:8px}
+.cmp__bar i{display:block;height:14px;border-radius:2px;background:#8C8789;width:calc(var(--v)*1.6%);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.cmp__bar>span{font-family:var(--num);font-size:17px;white-space:nowrap}
+.cmp__bar>span small{font-family:Pretendard;font-size:12px;font-weight:700;margin-left:1px}
+.cmp li>em{font-style:normal;text-align:right;font-family:var(--num);font-size:17px;color:var(--redT)}
+.cmp li>em small{font-family:Pretendard;font-size:12px;font-weight:700}
+.anim .cmp li:not(.in) .cmp__bar i{transform:scaleX(0)}
 
-  /* 단계 */
-  .steps{counter-reset:s;display:flex;flex-direction:column;gap:12px}
-  .step{display:flex;gap:12px;align-items:flex-start}
-  .step::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;
-                display:grid;place-items:center;font-size:14px;font-weight:700}
-  .step h3{font-size:15px;font-weight:700}
-  .step p{font-size:13px;color:var(--sub)}
+/* 품목 */
+.grp{margin-top:26px}
+.grp__h{display:flex;align-items:baseline;gap:8px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.grp__h b{font-size:18px;font-weight:900}
+.grp__h span{font-family:var(--num);font-size:18px;color:var(--redT)}
+.grp__h small{font-size:13px;color:var(--sub);font-weight:600}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pics li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 4px 9px;text-align:center}
+.pics img{height:62px;width:auto;margin:0 auto;object-fit:contain}
+.pics span{display:block;margin-top:7px;font-size:12.5px;font-weight:700;line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips li{font-size:13.5px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
 
-  /* 매장 안내 */
-  .info{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .row{display:flex;gap:12px;padding:14px 16px;border-top:1px solid var(--line);font-size:14px}
-  .row:first-child{border-top:0}
-  .row dt{flex:none;width:64px;color:var(--sub)}
-  .row dd{font-weight:500}
-  .btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-  .btn{display:flex;align-items:center;justify-content:center;padding:12px 6px;border-radius:12px;border:1px solid var(--line);font-size:13px;font-weight:700;background:#fff;cursor:pointer;font-family:inherit;color:var(--ink)}
+/* 절차 */
+.steps{margin-top:24px;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.steps li>i{font-style:normal;font-family:var(--num);font-size:15px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.steps li:last-child>i{background:var(--redT);border-color:var(--redT);color:#fff}
+.steps b{display:block;font-size:17px;font-weight:800}
+.steps span{display:block;font-size:14.5px;color:var(--ink2);margin-top:2px}
+.steps span a{white-space:nowrap;font-weight:800;color:var(--ink);border-bottom:1px solid var(--ink)}
 
-  /* FAQ */
-  details{border-bottom:1px solid var(--line)}
-  summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;font-weight:700;font-size:15px;position:relative}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:20px;color:var(--sub);transition:transform .2s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{padding:0 0 16px;font-size:14px;color:var(--sub)}
+/* 권장·제외 */
+.two{margin-top:24px;display:grid;gap:12px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+.box h3{font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
+.box h3 i{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:var(--ink);border-radius:3px;padding:2px 7px}
+.box--no h3 i{background:#fff;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--ink2)}
+.box ul{margin-top:10px;display:grid;gap:7px}
+.box li{position:relative;padding-left:14px;font-size:15px;color:var(--ink2);line-height:1.5}
+.box li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--redT);border-radius:50%}
+.box--no li::before{background:#9A9597;border-radius:0;height:2px;width:7px;top:.72em}
 
-  footer{padding:24px 20px;font-size:12px;color:var(--sub);background:var(--bg)}
+/* 질문 */
+.faq{margin-top:22px;border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:22px 1fr 18px;gap:8px;align-items:start;padding:16px 0;font-size:16px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:var(--num);color:var(--redT)}
+.faq summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin-top:5px;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg);margin-top:9px}
+.faq p{padding:0 0 18px 30px;font-size:15px;color:var(--ink2)}
 
-  /* 하단 고정 CTA */
-  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-        background:linear-gradient(to top,#fff 70%,rgba(255,255,255,0));pointer-events:none}
-  .dock .cta{max-width:528px;margin:0 auto;pointer-events:auto}
-  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(20,20,20,.9);color:#fff;font-size:13px;
-         padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
-  .toast.show{opacity:1}
-  @media (max-width:360px){.hero h1{font-size:26px}.benefits{grid-template-columns:1fr}}
+/* 가입 안내 */
+.join{background:var(--ink);color:#fff}
+.join .sec__n{color:#fff}
+.join h2 em{color:#FF6B70}
+.join .sec__d{color:rgba(255,255,255,.82)}
+.store{margin-top:22px;border-top:1px solid rgba(255,255,255,.3)}
+.store div{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:15.5px}
+.store dt{color:rgba(255,255,255,.7);font-weight:600}
+.store dd{font-weight:700}
+.store dd small{display:block;font-weight:500;font-size:13px;color:rgba(255,255,255,.7)}
+.btns{margin-top:22px;display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:10px;font-size:17px;font-weight:800}
+.btn--k{background:#FEE500;color:#191600}
+
+.btn--w{background:#fff;color:var(--ink)}
+.btn--l{border:1px solid rgba(255,255,255,.55);color:#fff}
+.call{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.call div{border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:13px 14px}
+.call small{display:block;font-size:12.5px;color:rgba(255,255,255,.7);font-weight:600}
+.call b{font-family:var(--num);font-size:19px}
+
+footer{padding:26px 0 30px;background:var(--soft)}
+footer img{height:20px}
+footer p{margin-top:12px;font-size:12px;color:var(--sub);line-height:1.65}
+
+/* 하단 고정 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dock div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+.dock a{height:50px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:800}
+.dock a:first-of-type{border:1px solid var(--ink);color:var(--ink)}
+.dock a:last-child{background:var(--redT);color:#fff}
+
+/* 등장 */
+.anim .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.anim .rv.in{opacity:1;transform:none}
+
+@media(min-width:700px){
+  .facts{grid-template-columns:repeat(4,1fr)}
+  .facts li{border-right:1px solid var(--line);padding-left:16px}
+  .facts li:first-child{padding-left:0}.facts li:last-child{border-right:0}
+  .pics{grid-template-columns:repeat(8,1fr)}
+  .pics--6{grid-template-columns:repeat(6,1fr)}
+  .steps{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}
+  .btns{grid-template-columns:1.4fr 1fr 1fr}
+  .cmp__h,.cmp li{grid-template-columns:100px 1fr 110px}
+  .sec{padding:68px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* motion */
+.hero__s b{box-shadow:none;background:linear-gradient(#FFE1E2,#FFE1E2) no-repeat 0 100%/100% 9px}
+.btn--k,.dock a:last-child{position:relative;overflow:hidden}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes rise{from{opacity:0;transform:translateY(46px) scale(.92)}60%{opacity:1;transform:translateY(-6px) scale(1.01)}}
+@keyframes sweep{from{background-size:0 9px}}
+@keyframes stamp{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}}
+@keyframes shine{0%,62%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes line{from{transform:scaleX(0)}}
+.anim .hero__k{animation:up .5s .05s both}
+.anim .hero h1{animation:up .6s .15s both}
+.anim .hero h1 em{display:inline-block;animation:stamp .6s .75s both}
+.anim .hero__s{animation:up .6s .3s both}
+.anim .hero__s b{animation:sweep .7s 1s both}
+.anim .stage img{animation:rise .8s cubic-bezier(.2,.8,.3,1) both,bob 4.5s ease-in-out infinite}
+.anim .stage img:nth-child(1){animation-delay:.45s,1.6s}.anim .stage img:nth-child(2){animation-delay:.53s,2.1s}
+.anim .stage img:nth-child(3){animation-delay:.61s,1.3s}.anim .stage img:nth-child(4){animation-delay:.69s,2.6s}
+.anim .stage img:nth-child(5){animation-delay:.77s,1.9s}.anim .stage img:nth-child(6){animation-delay:.85s,2.9s}
+.anim .stage img:nth-child(7){animation-delay:.93s,2.3s}
+.anim .facts{animation:line .7s 1s both;transform-origin:left;animation-name:none}
+.anim .facts li{animation:up .5s both}
+.anim .facts li:nth-child(1){animation-delay:1.05s}.anim .facts li:nth-child(2){animation-delay:1.15s}
+.anim .facts li:nth-child(3){animation-delay:1.25s}.anim .facts li:nth-child(4){animation-delay:1.35s}
+.anim .facts li.hl b{animation:stamp .5s 2.3s both;transform-origin:left center}
+.anim .sec__n.rv{transform:translateX(-16px)}.anim .sec__n.rv.in{transform:none}
+.anim .cmp li.in>em{animation:stamp .5s .9s both;transform-origin:right center}
+.anim .tbl.rv tr{opacity:0;transform:translateX(-10px);transition:opacity .45s,transform .45s;transition-delay:calc(var(--i,0)*70ms)}
+.anim .tbl.rv.in tr{opacity:1;transform:none}
+.anim .grp.rv:not(.in) .pics li,.anim .grp.rv:not(.in) .chips li{opacity:0}
+.anim .grp.rv.in .pics li,.anim .grp.rv.in .chips li{animation:pop .45s both;animation-delay:calc(.1s + var(--i,0)*45ms)}
+.pics li{transition:transform .2s,box-shadow .2s,border-color .2s}
+@media(hover:hover){.pics li:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 8px 16px -10px rgba(0,0,0,.4)}
+.steps li{transition:transform .2s,border-color .2s}.steps li:hover{transform:translateY(-3px);border-color:var(--ink)}}
+.anim .steps li.rv{transition-delay:calc(var(--i,0)*90ms)}
+.anim .steps li.rv.in>i{animation:pop .5s both;animation-delay:calc(.15s + var(--i,0)*90ms)}
+.anim .box.rv li{opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s;transition-delay:calc(.15s + var(--i,0)*80ms)}
+.anim .box.rv.in li{opacity:1;transform:none}
+.anim .btn--k::after,.anim .dock a:last-child::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.4s ease-in-out infinite}
+.anim .dock{transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.anim .dock.on{transform:none}
+.faq p{animation:up .3s both}
+/* 문의 버튼 강조 */
+.hero__cta{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px;padding:0 20px;border-radius:10px;background:var(--redT);color:#fff;font-size:17.5px;font-weight:800;position:relative;overflow:hidden;max-width:420px}
+.hero__cta span{display:flex;align-items:center;gap:8px}
+.talk{font-style:normal;font-size:10.5px;font-weight:900;background:#fff;color:var(--redT);border-radius:8px;padding:3px 6px;letter-spacing:0}
+.hero__note{margin-top:9px;font-size:13px;color:var(--sub);font-weight:500}
+.arw{display:inline-block;width:9px;height:9px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;transform:rotate(45deg);flex:0 0 auto;margin-left:8px}
+.btn .arw{margin-left:4px}
+.dock>div{position:relative}
+.tip{position:absolute;right:4px;bottom:calc(100% + 16px);background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:7px 12px;white-space:nowrap;pointer-events:none}
+.tip::after{content:"";position:absolute;right:44px;top:100%;border:6px solid transparent;border-top-color:var(--ink)}
+@keyframes ringR{0%{box-shadow:0 0 0 0 rgba(200,22,29,.5)}70%,100%{box-shadow:0 0 0 14px rgba(200,22,29,0)}}
+@keyframes ringY{0%{box-shadow:0 0 0 0 rgba(254,229,0,.6)}70%,100%{box-shadow:0 0 0 16px rgba(254,229,0,0)}}
+@keyframes nudge{0%,72%,100%{transform:none}78%{transform:scale(1.045)}84%{transform:scale(.985)}90%{transform:scale(1.02)}}
+@keyframes arw{0%,100%{translate:0 0}50%{translate:5px 0}}
+@keyframes tipbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.anim .hero__cta{animation:up .6s .45s both,ringR 1.8s 1.6s ease-out infinite,nudge 3.6s 2.4s ease-in-out infinite}
+.anim .hero__note{animation:up .6s .55s both}
+.anim .hero__cta::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3s ease-in-out infinite}
+.anim .arw{animation:arw 1s ease-in-out infinite}
+.anim .dock.on a:last-child{animation:ringR 1.8s ease-out infinite,nudge 3.6s 1s ease-in-out infinite}
+.anim .btn--k{animation:ringY 1.8s ease-out infinite,nudge 3.6s 1s ease-in-out infinite}
+.tip{opacity:0}
+.anim .tip{transition:opacity .4s}
+.anim .dock.on.early .tip{opacity:1;animation:tipbob 1.6s ease-in-out infinite}
+.dock.near .tip{display:none}
+@media(hover:hover){.hero__cta:hover,.btn--k:hover,.dock a:last-child:hover{filter:brightness(1.06)}}
+/* 손가락 */
+.tap{position:relative;display:inline-block;width:30px;height:30px;flex:0 0 auto;margin-left:6px;color:inherit}
+.tap svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff;stroke:rgba(0,0,0,.6);stroke-width:.7;stroke-linejoin:round}
+.tap i{position:absolute;left:48%;top:27%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:2px solid currentColor;opacity:0}
+@keyframes tapH{0%,100%{transform:translate(5px,6px)}40%,58%{transform:translate(0,0) scale(.9)}}
+@keyframes tapR{0%,42%{opacity:0;transform:scale(.6)}52%{opacity:.95}100%{opacity:0;transform:scale(4.2)}}
+.anim .tap svg{animation:tapH 1.3s ease-in-out infinite}
+.anim .tap i{animation:tapR 1.3s ease-out infinite}
+@keyframes nudge{0%,72%,100%{transform:none}78%{transform:scale(1.03)}84%{transform:scale(.99)}90%{transform:scale(1.015)}}
+.sec__b>:first-child{margin-top:22px}
+/* PC */
+@media(min-width:960px){
+  body{padding-bottom:0}
+  .w{max-width:1120px;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+  .bar .w{height:64px}.bar img{height:26px}.bar span{font-size:15px}
+  .bar a.tel{border:0;padding:0;font-size:15px;pointer-events:none}
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:48px;align-items:center;max-width:1120px;margin:0 auto;padding:64px 32px 0;border-bottom:0}
+  .hero>.w{max-width:none;width:auto;margin:0;padding-left:0;padding-right:0}
+  .hero>.w:last-child{grid-column:1/-1;margin-top:48px}
+  .hero h1{font-size:72px}.hero__s{font-size:23px}
+  .hero__cta{height:64px;font-size:19px;max-width:440px}
+  .stage{margin-top:0;border-radius:20px;background:linear-gradient(#fff 0,#fff 56%,var(--soft2) 56%,var(--soft) 100%)}
+  .stage .w{padding:26px 12px 34px;gap:8px;max-width:none;margin:0}
+  .stage{container-type:inline-size}
+  .stage img{height:26cqw}.stage img.s{height:18cqw}.stage img.t{height:14cqw}
+  .facts li{padding-top:22px;padding-bottom:22px}.facts b{font-size:38px}.facts small{font-size:15px}.facts u{font-size:14px}
+  .sec{padding:92px 0}
+  .sec>.w{display:grid;grid-template-columns:330px minmax(0,1fr);column-gap:72px;align-items:start}
+  .sec__h{position:sticky;top:96px}
+  .sec h2{font-size:38px}.sec__d{font-size:17px}
+  .sec__b>:first-child{margin-top:0}
+  .tbl th,.tbl td{padding:17px 16px;font-size:16.5px}
+  .pics img{height:70px}
+  .btns{grid-template-columns:1.3fr 1fr}.btn--w{display:none}.btn{height:60px}
+  .store dd a{pointer-events:none}
+  .dock{left:auto;right:28px;bottom:28px;background:none;border:0;padding:0}
+  .anim .dock:not(.on){transform:translateY(260%)}
+  .dock>div{display:block;max-width:none}
+  .dock a:first-of-type{display:none}
+  .dock a:last-child{height:58px;padding:0 22px 0 28px;border-radius:999px;font-size:17px;box-shadow:0 14px 28px -12px rgba(0,0,0,.5)}
+  .tip{right:0}.tip::after{right:36px}
+  footer{padding-bottom:104px}
+  footer p{max-width:880px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 구독존 추가 */
+/* 카톡 노랑 */
+.hero__cta{background:#FEE500!important;color:#191600!important}
+.hero__cta .tap svg{fill:#191600}
+.dock a.dk{background:#FEE500!important;color:#191600!important;border:0!important}
+.dock a.dk .tap svg{fill:#191600}
+.anim .dock.on a.dk{animation:ringY 1.8s ease-out infinite}
+.anim .hero__cta{animation:up .6s .45s both,ringY 1.8s 1.6s ease-out infinite}
+/* 네이버 예약 초록 — 일부러 크게 움직임 */
+.nbtn{--g:#00873E;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;height:58px;padding:0 16px 0 20px;border-radius:12px;background:var(--g);color:#fff!important;font-size:17px;font-weight:900;letter-spacing:-.03em;box-shadow:0 0 0 0 rgba(3,199,90,.55);animation:nring 2.6s ease-out infinite;isolation:isolate}
+.nbtn::after{content:"";position:absolute;inset:0 auto 0 -40%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:nshine 4.5s ease-in-out infinite;z-index:-1}
+.nbtn__lane{position:relative;flex:1;min-width:44px;height:100%;align-self:stretch;overflow:hidden}
+.nbtn__lane::before{content:"";position:absolute;left:0;right:6px;bottom:13px;border-bottom:2px dashed rgba(255,255,255,.28)}
+.nbtn__run{position:absolute;top:50%;left:0;width:32px;height:32px;margin-top:-18px;animation:sprint 3s cubic-bezier(.45,.1,.55,.9) infinite}
+.nbtn__run .runner{position:relative;z-index:1;width:32px;height:32px;fill:#fff;animation:bob .32s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.nbtn__run i{position:absolute;right:100%;top:9px;width:26px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:-6px 7px 0 -0px rgba(255,255,255,.55),3px 14px 0 rgba(255,255,255,.4);animation:wind .32s linear infinite}
+.nbtn__run u{position:absolute;left:-4px;bottom:-1px;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);animation:dust 1s ease-out infinite}
+.nbtn__run u+u{animation-delay:.25s;left:-10px}
+@keyframes sprint{0%{left:0;opacity:0;transform:scaleX(1)}6%{opacity:1}80%{left:calc(100% - 34px);opacity:1}88%{left:calc(100% - 26px);opacity:0}100%{left:calc(100% - 26px);opacity:0}}
+@keyframes dust{0%{transform:translate(0,0) scale(.6);opacity:.8}100%{transform:translate(-16px,-6px) scale(1.6);opacity:0}}
+.nbtn__t{flex:none;white-space:nowrap}
+.nbtn__t small{display:block;font-size:12.5px;font-weight:800;line-height:1.15;color:#fff;letter-spacing:-.02em}
+.nbtn:has(.nbtn__t small) .nbtn__t{line-height:1.2}
+.nbtn--hero,.nbtn--big,.nbtn--btn{height:62px!important}
+.nbtn__go{flex:none;display:flex;gap:2px}
+.nbtn__go b{width:9px;height:9px;border-top:3px solid #fff;border-right:3px solid #fff;transform:rotate(45deg);opacity:.2;animation:ngo 2s infinite}
+.nbtn__go b:nth-child(2){animation-delay:.3s}.nbtn__go b:nth-child(3){animation-delay:.6s}
+@keyframes nring{0%{box-shadow:0 0 0 0 rgba(3,199,90,.6)}100%{box-shadow:0 0 0 14px rgba(3,199,90,0)}}
+@keyframes nkick{0%,62%,100%{transform:translateX(0) scale(1)}66%{transform:translateX(-3px) scale(1.03) rotate(-1deg)}70%{transform:translateX(4px) scale(1.04) rotate(1deg)}74%{transform:translateX(-2px) scale(1.03)}78%{transform:translateX(0) scale(1)}}
+@keyframes nshine{0%{left:-40%}60%,100%{left:120%}}
+@keyframes nrun{from{transform:translateX(0)}to{transform:translateX(6px)}}
+@keyframes ngo{0%,100%{opacity:.2}40%{opacity:1}}
+.nbtn--hero{margin-top:10px;height:56px}
+@media(min-width:960px){.nbtn--hero{max-width:440px;height:60px;font-size:18px}}
+.nbtn--big{margin-top:16px;height:64px;font-size:19px}
+@media(min-width:700px){.nbtn--big{max-width:440px}}
+.nbtn--btn{height:52px;font-size:16px}
+.dock a.nbtn--dock{height:50px;border:0!important;padding:0 10px 0 14px;font-size:16px;gap:4px}
+.nbtn--dock .nbtn__run{width:26px;height:26px;margin-top:-15px}.nbtn--dock .nbtn__run .runner{width:26px;height:26px}
+.nbtn--dock .nbtn__go b{width:7px;height:7px}
+.dock div{grid-template-columns:1.25fr 1fr!important}
+@media(min-width:960px){.dock>div{display:flex!important;gap:10px}.dock a.nbtn--dock{display:flex!important;min-width:230px;height:58px;padding:0 18px 0 20px;border-radius:999px;font-size:17px}.dock a.dk{height:58px}}
+/* 버튼 속 오픈런: 3명 */
+.nbtn__run.r2{animation-delay:1s;transform:scale(.82);opacity:.85}
+.nbtn__run.r3{animation-delay:2s;transform:scale(.68)}
+.nbtn__run.r2 .runner,.nbtn__run.r3 .runner{opacity:.8}
+/* 채움 카드 오픈런 장면 */
+.orun{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:12px;min-height:96px}
+.orun__k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12.5px;font-weight:800;color:rgba(255,255,255,.85)}
+.orun__k b{white-space:nowrap;font-family:var(--num);font-size:12px;letter-spacing:.04em;background:#FFE14D;color:#191600;padding:2px 6px;border-radius:3px;animation:none}
+@keyframes blink{50%{opacity:.35}}
+.orun__k span{overflow:hidden;text-overflow:clip}@media(max-width:419px){.orun__k span{display:none}}
+.orun__tr{position:relative;height:62px;margin-top:8px;border-bottom:2px dashed rgba(255,255,255,.3);overflow:hidden}
+.orun__door{position:absolute;right:0;bottom:4px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--redT);border-radius:6px 6px 0 0;padding:6px 7px 4px;animation:doorglow 2.4s ease-in-out infinite alternate}
+.orun__door svg{width:20px;height:20px;fill:#fff}
+.orun__door i{font-style:normal;font-size:10px;font-weight:900;color:#fff}
+@keyframes doorglow{from{box-shadow:0 0 0 0 rgba(255,107,112,.0)}to{box-shadow:0 0 18px 4px rgba(255,107,112,.55)}}
+.orun__p{position:absolute;bottom:2px;left:-30px;animation:orun 4.2s cubic-bezier(.45,.1,.55,.9) infinite}
+.orun__p .runner{width:28px;height:28px;fill:#fff;animation:bob .32s ease-in-out infinite alternate}
+.orun__p.p2{animation-delay:.85s}.orun__p.p2 .runner{width:24px;height:24px;opacity:.85}
+.orun__p.p3{animation-delay:1.7s}.orun__p.p3 .runner{width:30px;height:30px}
+.orun__p.p4{animation-delay:2.5s}.orun__p.p4 .runner{width:22px;height:22px;opacity:.75}
+.orun__p.p5{animation-delay:3.35s}.orun__p.p5 .runner{width:26px;height:26px;opacity:.9}
+@keyframes orun{0%{left:-30px;opacity:0}8%{opacity:1}82%{opacity:1}100%{left:calc(100% - 64px);opacity:0}}
+.fill__s{flex:none!important}
+/* 브랜드 카드 칩 */
+.pl__chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.pl__chips li{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.pl__chips li:last-child{color:#fff;background:#00873E;border-color:#00873E}
+/* 빈칸 채움 카드 */
+.pl li.fill{background:var(--ink);border-color:var(--ink);color:#fff}
+.fill__in{padding:16px 14px;display:flex;flex-direction:column;height:100%}
+.fill__k{font-size:12px;font-weight:900;color:#fff;background:var(--redT);align-self:flex-start;padding:3px 8px;border-radius:3px}
+.fill__h{margin-top:12px;font-size:15px;font-weight:800;line-height:1.35;word-break:keep-all}
+.fill__n{margin-top:6px;display:flex;align-items:baseline;gap:3px}
+.fill__n b{font-family:var(--num);font-size:46px;line-height:1;color:#FF6B70;letter-spacing:-.03em}
+.fill__n i{font-style:normal;font-size:17px;font-weight:900}
+.fill__s{margin-top:8px;font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.45;word-break:keep-all;flex:1}
+.fill .nbtn{margin-top:14px;height:50px;font-size:14.5px;padding:0 8px 0 12px;gap:4px}
+.fill .nbtn__run{width:26px;height:26px;margin-top:-15px}.fill .nbtn__run .runner{width:26px;height:26px}
+.fill .nbtn__go{display:none}
+@media(min-width:700px){.pl li.fill{grid-column:span var(--ds,1)}.pl li.fill--dh{display:none}.fill__in{padding:22px 22px}.fill__n b{font-size:60px}.fill .nbtn{max-width:360px;font-size:16px;height:56px}}
+@media(prefers-reduced-motion:reduce){.orun__p,.orun__p .runner,.orun__k b,.orun__door{animation:none!important}.orun__p{left:30%}.orun__p.p2{left:45%}.orun__p.p3{left:15%}.orun__p.p4,.orun__p.p5{display:none}
+.nbtn,.nbtn::after,.nbtn__run,.nbtn__run .runner,.nbtn__run i,.nbtn__run u,.nbtn__go b{animation:none!important}.nbtn__run{left:40%}}
+.pl__fee--ask b{font-family:Pretendard,sans-serif;font-size:22px;font-weight:900;color:var(--ink)}
+.visit{margin-top:24px;border-radius:16px;background:var(--ink);color:#fff;padding:22px 18px 20px;overflow:hidden}
+.visit__k{font-size:13px;font-weight:800;color:#FF6B70}
+.visit h3{margin-top:4px;font-size:23px;font-weight:900;letter-spacing:-.04em;line-height:1.3;word-break:keep-all}
+.visit h3 em{font-style:normal;color:#FF6B70}
+.track{position:relative;height:64px;margin-top:16px;border-bottom:2px dashed rgba(255,255,255,.35)}
+.track .shop{position:absolute;right:0;bottom:6px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;background:var(--redT);color:#fff;border-radius:6px;padding:6px 9px}
+.track .shop svg{width:16px;height:16px;fill:#fff}
+.runwrap{position:absolute;left:0;bottom:2px;animation:dash 3.2s cubic-bezier(.45,.05,.55,.95) infinite}
+.runner{width:46px;height:46px;fill:#fff;display:block;animation:bob .32s ease-in-out infinite alternate}
+.runwrap i{position:absolute;left:-26px;top:16px;width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.55);box-shadow:4px 9px 0 rgba(255,255,255,.35),-2px 18px 0 rgba(255,255,255,.25);animation:wind .32s linear infinite}
+@keyframes dash{0%{left:0;opacity:0}8%{opacity:1}78%{opacity:1}92%,100%{left:calc(100% - 160px);opacity:0}}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+@keyframes wind{from{transform:translateX(0);opacity:.9}to{transform:translateX(-10px);opacity:.3}}
+.perks{margin-top:18px;display:grid;gap:8px}
+.perks li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:rgba(255,255,255,.07);border-radius:10px;padding:12px}
+.perks i{font-style:normal;font-family:var(--num);font-size:15px;width:30px;height:30px;border-radius:50%;background:var(--redT);display:flex;align-items:center;justify-content:center}
+.perks b{display:block;font-size:16px;font-weight:900;letter-spacing:-.03em}
+.perks span{display:block;margin-top:2px;font-size:13px;color:rgba(255,255,255,.75);word-break:keep-all}
+.perks em{font-style:normal;color:#FFD1D3;font-weight:800;white-space:nowrap}
+.vbtn{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px;padding:0 20px;border-radius:12px;background:var(--redT);color:#fff;font-size:18px;font-weight:900;letter-spacing:-.03em;box-shadow:0 8px 24px rgba(237,28,36,.35);animation:pulse 2.2s ease-in-out infinite}
+.vbtn .runner{width:30px;height:30px;animation:bob .32s ease-in-out infinite alternate}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.visit .fine{color:rgba(255,255,255,.6);margin-top:10px}
+.hero__v{margin-top:10px;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--redT)}
+.hero__v .runner{width:24px;height:24px;fill:var(--redT)}
+@media(min-width:700px){.visit{padding:30px 32px 28px}.visit h3{font-size:30px}.perks{grid-template-columns:repeat(3,1fr)}.vbtn{max-width:420px}}
+@media(prefers-reduced-motion:reduce){.runwrap,.runner,.runwrap i,.vbtn{animation:none!important}.runwrap{left:40%}}
+.ev{display:block;background:var(--ink);color:#fff}
+.ev .w{display:flex;align-items:center;gap:10px;padding-top:11px;padding-bottom:11px;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.ev b{flex:none;background:var(--redT);color:#fff;font-size:12.5px;font-weight:900;padding:3px 8px;border-radius:3px}
+.ev span{flex:1;min-width:0;word-break:keep-all}
+.ev em{font-style:normal;color:#fff;font-weight:900;border-bottom:2px solid var(--redT)}
+.ev .arw{flex:none}
+.big{margin-top:24px;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:20px 18px;border:2px solid var(--ink);border-radius:14px;background:#fff}
+.big img{width:120px;height:150px;object-fit:contain}
+.big small{display:block;font-size:13px;font-weight:800;color:var(--redT)}
+.big h3{font-size:22px;font-weight:900;letter-spacing:-.035em;line-height:1.25;margin-top:3px}
+.big p{margin-top:6px;font-size:13.5px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.big strong{display:block;margin-top:8px;font-family:var(--num);font-size:46px;line-height:1;color:var(--redT);letter-spacing:-.03em}
+.big strong i{font-style:normal;font-family:Pretendard,sans-serif;font-size:20px;font-weight:900;margin-left:3px}
+.big2{margin-top:12px;display:grid;grid-template-columns:1fr;gap:10px}
+.big2 a{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.big2 img{width:72px;height:72px;object-fit:contain}
+.big2 small{display:block;font-size:12.5px;font-weight:800;color:var(--redT)}
+.big2 b{display:block;font-size:17px;font-weight:900;letter-spacing:-.03em;word-break:keep-all}
+.big2 span{display:block;font-size:13px;color:var(--sub);font-weight:500;word-break:keep-all}
+@media(min-width:700px){.big{grid-template-columns:170px 1fr;padding:26px 28px}.big img{width:170px;height:200px}.big h3{font-size:27px}.big strong{font-size:60px}}
+.hero__k{display:inline-flex;align-items:stretch;padding:0;border:2px solid var(--redT);border-radius:6px;overflow:hidden;font-size:16.5px;font-weight:900;letter-spacing:-.03em;line-height:1.25;color:var(--ink)}
+.hero__k b{display:flex;align-items:center;background:var(--redT);color:#fff;padding:7px 11px}
+.hero__k span{display:flex;align-items:center;gap:.28em;padding:7px 11px 7px 10px;white-space:nowrap}
+.hero__k em{font-style:normal;color:var(--redT)}
+.bar a.tel i{font-style:normal}
+.bar span{color:var(--ink);font-weight:800;white-space:nowrap}
+@media(max-width:419px){.bar a.tel i{display:none}}
+@media(min-width:960px){.hero__k{font-size:20px}.hero__k b,.hero__k span{padding:9px 14px}}
+.hero .fine{margin-top:12px;padding-bottom:26px}
+.stage img{height:clamp(70px,22vw,170px)}.stage img.s{height:clamp(50px,15.5vw,120px)}.stage img.t{height:clamp(38px,11.5vw,88px)}
+.pl{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl li{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.pl__im{position:relative;background:var(--soft);height:140px;display:flex;align-items:center;justify-content:center;padding:32px 14px 12px}
+.sec--soft .pl__im{background:var(--soft2)}
+.pl__im img{max-height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
+.pl__im span{position:absolute;z-index:1;left:8px;top:8px;font-size:11.5px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:2px 6px}
+.pl__bd{padding:12px 12px 13px;display:flex;flex-direction:column;flex:1}
+.pl h3{font-size:14.5px;font-weight:800;line-height:1.3;min-height:2.6em}
+.pl code{display:block;margin-top:3px;font-family:inherit;font-size:11.5px;color:var(--sub);overflow-wrap:anywhere}
+.pl__fee{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.pl__fee small{display:block;font-size:12.5px;font-weight:800;color:var(--ink)}
+.pl__fee b{display:block;font-family:var(--num);font-size:27px;line-height:1.2;color:var(--redT);letter-spacing:-.02em}
+.pl__fee b i{font-style:normal;font-family:Pretendard,sans-serif;font-size:15px;font-weight:800;margin-left:2px}
+.pl__fee u{display:block;margin-top:2px;text-decoration:none;font-size:12.5px;color:var(--ink2);font-weight:700}
+.pl dl{margin-top:9px;display:grid;gap:4px}
+.pl dl div{display:flex;justify-content:space-between;gap:6px;align-items:baseline;font-size:12px}
+.pl dt{color:var(--ink2);font-weight:600}
+.pl dd{font-weight:800;white-space:nowrap}
+.pl dl div:first-child dd{color:var(--redT)}
+.pl__sv{margin-top:9px;font-size:11.5px;color:var(--sub);line-height:1.4;padding-top:8px;border-top:1px dashed var(--line)}
+.cnt{margin-top:22px;display:flex;align-items:baseline;gap:8px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-size:15px;font-weight:700;color:var(--ink2);flex-wrap:wrap}
+.cnt b{font-family:var(--num);font-size:24px;color:var(--redT)}
+.cnt+.pl{margin-top:12px}.pl+.cnt{margin-top:40px}
+.sum{margin-top:24px;border-top:2px solid var(--ink)}
+.sum li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:15px 4px;border-bottom:1px solid var(--line);font-size:15.5px;font-weight:600;color:var(--ink2)}
+.sum li small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.sum b{font-family:var(--num);font-size:20px;color:var(--ink);white-space:nowrap}
+.sum b i{font-style:normal;font-family:Pretendard,sans-serif;font-size:13px;font-weight:800;margin-left:2px}
+.sum li.tot{background:var(--ink);color:#fff;padding:16px 14px;border-bottom:0;font-weight:800}
+.sum li.tot b{color:#fff;font-size:28px}
+.rows{margin-top:24px;border-top:2px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.rows img{width:64px;height:64px;object-fit:contain}
+.rows small{display:block;font-size:12.5px;font-weight:700;color:var(--redT)}
+.rows b{display:block;font-size:17px;font-weight:800}
+.rows span{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.rows em{font-style:normal;font-family:var(--num);font-size:24px;white-space:nowrap;text-align:right}
+.rows em i{font-style:normal;font-family:Pretendard,sans-serif;font-size:13px;font-weight:800;margin-left:2px}
+.sub3{margin-top:30px;font-size:19px;font-weight:900;letter-spacing:-.035em;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.sub3 em{font-style:normal;color:var(--redT)}
+.sub3+.steps,.sub3+.tbl{margin-top:12px;border-top:0}
+.grade{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.grade i{font-style:normal;font-family:var(--num);font-size:12px;width:22px;height:22px;border-radius:4px;border:1px solid var(--ink2);display:inline-flex;align-items:center;justify-content:center}
+.grade i:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.more{margin-top:18px;display:inline-flex;align-items:center;height:48px;padding:0 18px;border:1.5px solid var(--ink);border-radius:9px;font-size:15.5px;font-weight:800}
+.zone{margin-top:22px;border-radius:12px;overflow:hidden}
+.zone img{width:100%;height:auto}
+.anim .pl.rv:not(.in) li,.anim .rows.rv:not(.in) li,.anim .sum.rv:not(.in) li{opacity:0}
+.anim .pl.rv.in li{animation:pop .45s both;animation-delay:calc(.08s + var(--i,0)*50ms)}
+.anim .rows.rv.in li,.anim .sum.rv.in li{animation:up .45s both;animation-delay:calc(.08s + var(--i,0)*90ms)}
+.anim .sum.rv.in li.tot b{animation:stamp .5s .7s both;transform-origin:right center}
+@media(hover:hover){.pl li{transition:transform .2s,border-color .2s}.pl li:hover{transform:translateY(-3px);border-color:var(--ink)}}
+@media(min-width:700px){.pl{grid-template-columns:repeat(3,1fr)}.pl__im{height:160px}.pl h3{font-size:15.5px}.pl dl div{font-size:12.5px}}
+@media(min-width:960px){.hero .fine{padding-bottom:0}.pl__im{height:166px}.stage img{height:22cqw}.stage img.s{height:15.5cqw}.stage img.t{height:11.5cqw}.rows li{grid-template-columns:76px 1fr auto;padding:16px 0}.rows img{width:76px;height:76px}.rows em{font-size:28px}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="top">
-    <div class="brand"><i>H</i>롯데하이마트<small>율량점</small></div>
-    <a class="mini js-kakao" href="#">플친 추가</a>
-  </header>
+<header class="bar"><div class="w">
+  <div class="bar__l"><img src="kit/ci/ci_ko_red.svg" alt="롯데하이마트"><span>율량점</span></div>
+  <a class="tel" href="tel:0432186677"><i>매장 </i>043-218-6677</a>
+</div></header>
 
-  <section class="hero">
-    <span class="tag">📍 청주 율량동 · 카카오톡 채널</span>
-    <h1>율량동 가전 혜택,<br><em>카톡 플친</em>이<br>가장 먼저 받아요</h1>
-    <p>플친 전용 쿠폰부터 이달의 행사, 1:1 가전 상담까지.<br>채널 추가 한 번이면 충분해요.</p>
-    <a class="cta js-kakao" href="#">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.85 1.87 5.35 4.68 6.77-.2.74-.74 2.7-.85 3.12-.13.52.19.51.4.37.17-.11 2.65-1.8 3.72-2.53.67.1 1.35.15 2.05.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
-      카카오톡 플친 추가하기
-    </a>
-    <div class="note">추가 후 채팅방에서 플친 쿠폰을 확인하세요</div>
-  </section>
+<a class="ev" href="#dec"><div class="w"><b>12월</b><span>모바일 대전 · <em>갤럭시 S26 0원</em> · 정수기 행사</span><i class="arw"></i></div></a>
 
-  <section class="block">
-    <div class="eyebrow">WHY 플친</div>
-    <h2>플친이 되면 이런 게 좋아요</h2>
-    <div class="benefits">
-      <div class="benefit"><b>🎟️</b><h3>플친 전용 쿠폰</h3><p>채널 친구에게만 드리는 매장 할인 혜택</p></div>
-      <div class="benefit"><b>📢</b><h3>행사 소식 먼저</h3><p>세일·신제품 입고 소식을 가장 빠르게</p></div>
-      <div class="benefit"><b>💬</b><h3>1:1 채팅 상담</h3><p>모델 비교·견적, 방문 전에 카톡으로 물어보세요</p></div>
-      <div class="benefit"><b>🚚</b><h3>배송·설치 안내</h3><p>배송 일정과 설치 관련 문의도 편하게</p></div>
+<section class="hero">
+  <div class="w">
+    <p class="hero__k"><b>청주 율량</b><span>구독·렌탈 <em>상담 매장</em></span></p>
+    <h1>하이마트 <em>구독존</em></h1>
+    <p class="hero__s">가전 구독·정수기·인터넷·휴대폰을 한 매장에서<br><b>구독 지원금 최대 576만 원</b></p>
+    <a class="hero__cta" href="https://pf.kakao.com/_YULLYANG/chat" target="_blank" rel="noopener"><span>카톡으로 구독·렌탈 문의</span><span class="tap"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.84 15.87l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span></a>
+    <a class="nbtn nbtn--hero" href="https://m.booking.naver.com/booking/6/bizes/YULLYANG" target="_blank" rel="noopener"><span class="nbtn__t"><small>오픈런 방문예약하고</small>추가혜택 받기</span><span class="nbtn__lane"><span class="nbtn__run r1"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r2"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r3"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span></span><span class="nbtn__go"><b></b><b></b><b></b></span></a>
+    <p class="hero__note">쓰고 계신 가전·정수기·인터넷·휴대폰만 알려 주시면 받을 수 있는 혜택을 계산해 드립니다</p>
+  </div>
+  <div class="stage"><div class="w">
+    <img class="s" src="img/ac_28ahff20fnw.webp" alt="">
+    <img src="img/s836mqq022_ckor.webp" alt="">
+    <img class="s" src="img/t17dx3a_akor.webp" alt="">
+    <img class="t" src="img/m_tv.webp" alt="">
+    <img class="s" src="img/rg20en_akor.webp" alt="">
+    <img src="img/36l_cp_ams100ewh_self.webp" alt="">
+  </div></div>
+  <div class="w">
+    <ul class="facts">
+      <li class="hl"><small>구독 지원금 · 최대</small><b><span data-count="576">576</span><i>만 원</i></b><u>구독프리드 8구좌 기준</u></li>
+      <li><small>인터넷·TV(IPTV) 결합 · 최대</small><b><span data-count="142">142</span><i>만 원</i></b><u>인터넷+TV+휴대폰 결합 시</u></li>
+      <li><small>휴대폰 기기 혜택 · 최대</small><b><span data-count="80">80</span><i>만 원</i></b><u>통신향 · 자급제 30만 원</u></li>
+      <li><small>쓰던 휴대폰 보상 · 최대</small><b><span data-count="94">94</span><i>만 원</i></b><u>매입 확정 당일 지급</u></li>
+    </ul>
+    <p class="fine">* 항목별 최대 금액이며, 조건은 아래 「가입 전 확인」과 매장에서 안내합니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="dec">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n rv"><b>01</b>12월 행사</p>
+    <h2 class="rv">12월, <em>모바일 대전</em><br>휴대폰 행사를 크게 엽니다</h2>
+    <p class="sec__d rv">이번 달 율량점 구독존은 휴대폰 행사를 크게 진행합니다. 정수기 행사도 함께 엽니다.</p>
     </div>
-  </section>
-
-  <section class="block" id="events">
-    <div class="eyebrow">THIS MONTH</div>
-    <h2 id="eventsTitle">이달의 율량점 행사</h2>
-    <div class="events" id="eventList"></div>
-    <p class="fine">※ 행사 내용·기간은 매장 사정에 따라 변경될 수 있으며, 자세한 조건은 플친 채팅으로 문의해 주세요.</p>
-  </section>
-
-  <section class="block">
-    <div class="eyebrow">HOW TO</div>
-    <h2>10초면 끝나요</h2>
-    <div class="steps">
-      <div class="step"><div><h3>아래 노란 버튼 누르기</h3><p>카카오톡 채널 페이지가 열려요</p></div></div>
-      <div class="step"><div><h3>‘채널 추가’ 누르기</h3><p>롯데하이마트 율량점 채널을 친구로 추가해요</p></div></div>
-      <div class="step"><div><h3>채팅방에서 혜택 확인</h3><p>플친 쿠폰과 이달의 행사를 바로 받아보세요</p></div></div>
+    <div class="sec__b">
+    <div class="big rv">
+      <img src="img/m_s26.webp" alt="갤럭시 S26">
+      <div><small>12월 모바일 대전</small><h3>갤럭시 S26</h3><strong>0<i>원</i></strong>
+      <p>통신사·요금제·유지 조건에 따라 달라지며, 조건은 매장에서 안내합니다.</p></div>
     </div>
-  </section>
-
-  <section class="block" id="store">
-    <div class="eyebrow">STORE</div>
-    <h2>매장 안내</h2>
-    <dl class="info">
-      <div class="row"><dt>주소</dt><dd id="addr"></dd></div>
-      <div class="row"><dt>영업시간</dt><dd id="hours"></dd></div>
-      <div class="row"><dt>전화</dt><dd id="phone"></dd></div>
-      <div class="row"><dt>주차</dt><dd id="parking"></dd></div>
+    <div class="big2">
+      <a class="rv" href="#water"><img src="img/36l_cp_ams100ewh_self.webp" alt=""><div><small>12월 정수기 행사</small><b>쿠쿠 · 삼성 · 코웨이 · LG 한 자리에서</b><span>쿠쿠 전용 모델 혜택 최대 30만 원 · Hi구독 플러스 2구좌면 구독료 0원</span></div><i class="arw"></i></a>
+    </div>
+    <p class="fine">하이마트 요금제로 바꾸면 통신비를 최대 30만 원 절약할 수 있습니다(본사 안내 기준). 휴대폰 금액은 재고와 통신사 정책에 따라 달라지거나 일찍 끝날 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="visit">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n rv"><b>02</b>방문 예약</p>
+    <h2 class="rv">구독·렌탈 상담,<br><em>예약하고</em> 오세요</h2>
+    <p class="sec__d rv">청주 율량동에서 가전·정수기·인터넷·휴대폰을 한 번에 상담받는 매장입니다.</p>
+    </div>
+    <div class="sec__b">
+    <div class="visit rv">
+      <p class="visit__k">예약 방문 프로모션 진행 중</p>
+      <h3>예약하고 오시면<br><em>지원금도, 사은품도 더</em></h3>
+      <div class="track"><span class="runwrap"><i></i><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg>율량점 구독존</span></div>
+      <ul class="perks">
+        <li><i>1</i><div><b>추가 지원금</b><span>예약 고객만 받는 금액, <em>방문 상담 때 공개</em></span></div></li>
+        <li><i>2</i><div><b>사은품 더</b><span>예약하고 오신 분께 <em>하나 더</em> 챙겨 드립니다</span></div></li>
+        <li><i>3</i><div><b>바로 상담</b><span>예약 시간에 맞춰 담당자가 견적을 준비합니다</span></div></li>
+      </ul>
+      <a class="nbtn nbtn--big" href="https://m.booking.naver.com/booking/6/bizes/YULLYANG" target="_blank" rel="noopener"><span class="nbtn__t"><small>오픈런 방문예약하고</small>추가혜택 받기</span><span class="nbtn__lane"><span class="nbtn__run r1"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r2"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r3"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span></span><span class="nbtn__go"><b></b><b></b><b></b></span></a>
+      <p class="fine">* 예약 후 방문 고객 대상이며, 품목·수량은 매장 사정에 따라 달라질 수 있습니다.</p>
+    </div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n rv"><b>03</b>혜택 개요</p>
+    <h2 class="rv">하나만 바꿔도, 같이 바꾸면<br><em>더 크게</em> 받습니다</h2>
+    <p class="sec__d rv">구독존은 가전 구독과 렌탈, 인터넷·TV, 휴대폰 상담을 한 자리에서 받는 특화 매장입니다. 항목별 혜택은 아래와 같습니다.</p>
+    </div>
+    <div class="sec__b">
+    <table class="tbl rv">
+      <tr><th>구독 지원금</th><td><b>최대 576만 원</b><small>구독프리드 8구좌 기준</small></td></tr>
+      <tr><th>인터넷·TV</th><td><b>최대 142만 원</b><small>인터넷 + TV + 휴대폰 결합 기준</small></td></tr>
+      <tr><th>정수기</th><td><b>최대 30만 원</b><small>쿠쿠 구독존 전용 모델</small></td></tr>
+      <tr><th>제휴카드 구독료 할인</th><td><b>최대 72만 원</b><small>월 2만 원 × 36개월 · 전월 이용 실적 조건</small></td></tr>
+      <tr><th>휴대폰</th><td><b>갤럭시 S26 0원</b><small>12월 모바일 대전 · 통신사·요금제 조건은 매장 안내</small></td></tr>
+      <tr><th>하이마트 요금제</th><td><b>통신비 최대 30만 원 절약</b><small>본사 안내 기준</small></td></tr>
+      <tr><th>가전수리 올케어</th><td><b>수리비 최대 200만 원</b><small>이용료 5만 원 한 번 · 2년 한도</small></td></tr>
+    </table>
+    <p class="fine">항목별 최대 금액이며, 받을 수 있는 금액은 상담에서 계산해 드립니다.</p>
+    </div>
+  </div>
+</section>
+<section class="sec sec--soft">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n rv"><b>04</b>인기 모델</p>
+    <h2 class="rv">최근 고객님들이<br><em>많이 선택한</em> 모델</h2>
+    <p class="sec__d rv">하이마트 구독 판매(2026.10.29~11.30) 기준, 품목별로 가장 많이 선택한 모델입니다. 하루 얼마면 되는지 함께 보세요.</p>
+    </div>
+    <div class="sec__b">
+    <ul class="pl rv"><li><div class="pl__im"><span>김치냉장고 1위</span><img src="img/rp22c3111s9.webp" alt=""></div><div class="pl__bd"><h3>삼성 뚜껑형 김치냉장고</h3><code>RP22C3111S9</code><p class="pl__fee"><small>하루 약</small><b>1,405<i>원</i></b><u>월 구독료 42,156원</u></p><dl><div><dt>Hi구독 플러스 3구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 22,156원</dd></div></dl><p class="pl__sv">완전 분해 클리닝 1회 · 24개월</p></div></li><li><div class="pl__im"><span>세탁기 1위</span><img src="img/t17dx3a_akor.webp" alt=""></div><div class="pl__bd"><h3>LG 17kg 일반세탁기</h3><code>T17DX3A.AKOR</code><p class="pl__fee"><small>하루 약</small><b>984<i>원</i></b><u>월 구독료 29,528원</u></p><dl><div><dt>Hi구독 플러스 2구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 9,528원</dd></div></dl><p class="pl__sv">완전 분해 클리닝 1회 · 30개월</p></div></li><li><div class="pl__im"><span>밥솥 1위</span><img src="img/crp_phfftr0620fgw.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 트윈프레셔 압력 전기밥솥</h3><code>CRP-PHFFTR0620FGW</code><p class="pl__fee"><small>하루 약</small><b>616<i>원</i></b><u>월 구독료 18,488원</u></p><dl><div><dt>Hi구독 플러스 1구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 0원</dd></div></dl><p class="pl__sv">고무패킹 정기 배송 2회 · 12/24개월</p></div></li><li><div class="pl__im"><span>냉장고 1위</span><img src="img/t876mee1s1_ckor.webp" alt=""></div><div class="pl__bd"><h3>LG 4도어 냉장고 870L 매직스페이스</h3><code>T876MEE1S1.CKOR</code><p class="pl__fee"><small>하루 약</small><b>3,298<i>원</i></b><u>월 구독료 98,950원</u></p><dl><div><dt>Hi구독 플러스 5구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 78,950원</dd></div></dl><p class="pl__sv">완전 분해 클리닝 1회 · 24개월</p></div></li><li><div class="pl__im"><span>청소기 1위</span><img src="img/iw4271krbk.webp" alt=""></div><div class="pl__bd"><h3>샤크 파워 클린 360 무선청소기</h3><code>IW4271KRBK</code><p class="pl__fee"><small>하루 약</small><b>889<i>원</i></b><u>월 구독료 26,668원</u></p><dl><div><dt>Hi구독 플러스 2구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 6,668원</dd></div></dl><p class="pl__sv">정품 배터리 배송 1회 · 24개월</p></div></li><li><div class="pl__im"><span>전기레인지 공동 1위</span><img src="img/cir_hs302fb.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 3구 AI 인덕션</h3><code>CIR-HS302FB</code><p class="pl__fee"><small>하루 약</small><b>1,421<i>원</i></b><u>월 구독료 42,634원</u></p><dl><div><dt>Hi구독 플러스 3구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 22,634원</dd></div></dl><p class="pl__sv">부분 분해 클리닝 2회 · 18/36개월</p></div></li><li><div class="pl__im"><span>욕실환풍기 1위</span><img src="img/himpel_hugente_pallete_d.webp" alt=""></div><div class="pl__bd"><h3>힘펠 휴젠뜨 팔레트(설치 제외)</h3><code>HIMPEL_HUGENTE_PALLETE_D</code><p class="pl__fee"><small>하루 약</small><b>557<i>원</i></b><u>월 구독료 16,708원</u></p><dl><div><dt>Hi구독 플러스 1구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 0원</dd></div></dl><p class="pl__sv">세미 분해 클리닝 1회 · 18개월</p></div></li><li><div class="pl__im"><span>정수기 1위</span><img src="img/36l_cp_ams100ewh_self.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 인스퓨어 MINI 정수기</h3><code>CP-AMS100EWH</code><p class="pl__fee"><small>하루 약</small><b>1,236<i>원</i></b><u>월 구독료 37,091원</u></p><dl><div><dt>Hi구독 플러스 2구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 17,091원</dd></div></dl></div></li><li><div class="pl__im"><span>비데 1위</span><img src="img/cbt_kffs31rw.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 도기살균 비데</h3><code>CBT-KFFS31RW</code><p class="pl__fee"><small>하루 약</small><b>477<i>원</i></b><u>월 구독료 14,298원</u></p><dl><div><dt>Hi구독 플러스 1구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 0원</dd></div></dl><p class="pl__sv">필터 정기 배송 3회 · 6/18/30개월</p></div></li><li class="fill fill--dh" style="--ds:1"><div class="fill__in"><p class="fill__k">최대 지원금</p><p class="fill__h">구독 지원금</p><p class="fill__n"><b>576</b><i>만 원</i></p><p class="fill__s">구독프리드 8구좌 기준 · 구독료 0원 모델도 있습니다</p><div class="orun"><p class="orun__k"><b>OPEN RUN</b><span>달려오는 중</span></p><div class="orun__tr"><span class="orun__p p1"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p2"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p3"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p4"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p5"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__door"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg><i>구독존</i></span></div></div><a class="nbtn" href="https://m.booking.naver.com/booking/6/bizes/YULLYANG" target="_blank" rel="noopener"><span class="nbtn__t">오픈런 예약</span><span class="nbtn__lane"><span class="nbtn__run r1"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r2"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r3"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span></span><span class="nbtn__go"><b></b><b></b><b></b></span></a></div></li></ul>
+    <p class="cnt rv"><b>281</b>개 구독 모델 · 27가지 품목 · 이런 모델도 있습니다</p>
+    <ul class="pl rv"><li><div class="pl__im"><span>냉장고</span><img src="img/s836mqq022_ckor.webp" alt=""></div><div class="pl__bd"><h3>LG 양문형 832L</h3><code>S836MQQ022.CKOR</code><p class="pl__fee"><small>하루 약</small><b>2,251<i>원</i></b><u>월 구독료 67,531원</u></p><dl><div><dt>Hi구독 플러스 4구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 47,531원</dd></div></dl><p class="pl__sv">완전 분해 클리닝 1회 · 24개월</p></div></li><li><div class="pl__im"><span>건조기</span><img src="img/rg20en_akor.webp" alt=""></div><div class="pl__bd"><h3>LG 20kg 건조기</h3><code>RG20EN.AKOR</code><p class="pl__fee"><small>하루 약</small><b>2,124<i>원</i></b><u>월 구독료 63,718원</u></p><dl><div><dt>Hi구독 플러스 4구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 43,718원</dd></div></dl><p class="pl__sv">부분 분해 클리닝 1회 · 30개월</p></div></li><li><div class="pl__im"><span>에어컨</span><img src="img/earp_0091gawsd.webp" alt=""></div><div class="pl__bd"><h3>캐리어 냉난방 벽걸이</h3><code>EARP-0091GAWSD</code><p class="pl__fee"><small>하루 약</small><b>1,221<i>원</i></b><u>월 구독료 36,641원</u></p><dl><div><dt>Hi구독 플러스 2구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 16,641원</dd></div></dl><p class="pl__sv">완전 분해 클리닝 1회 · 24개월</p></div></li><li><div class="pl__im"><span>공기청정기</span><img src="img/ac_28ahff20fnw.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 인스퓨어</h3><code>AC-28AHFF20FNW</code><p class="pl__fee"><small>하루 약</small><b>987<i>원</i></b><u>월 구독료 29,605원</u></p><dl><div><dt>Hi구독 플러스 2구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 9,605원</dd></div></dl><p class="pl__sv">필터 정기 배송 2회 · 12/24개월</p></div></li><li><div class="pl__im"><span>로봇청소기</span><img src="img/off_s10maxvultra_wh.webp" alt=""></div><div class="pl__bd"><h3>로보락 S10 MaxV Ultra</h3><code>OFF_S10MAXVULTRA_WH</code><p class="pl__fee"><small>하루 약</small><b>1,892<i>원</i></b><u>월 구독료 56,772원</u></p><dl><div><dt>Hi구독 플러스 3구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 36,772원</dd></div></dl><p class="pl__sv">물걸레 2개 · 먼지봉투 3개 · 2회 배송</p></div></li><li><div class="pl__im"><span>밥솥</span><img src="img/crp_jhtr0660flb.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 트윈프레셔 압력 전기밥솥</h3><code>CRP-JHTR0660FLB</code><p class="pl__fee"><small>하루 약</small><b>560<i>원</i></b><u>월 구독료 16,804원</u></p><dl><div><dt>Hi구독 플러스 1구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 0원</dd></div></dl><p class="pl__sv">고무패킹 정기 배송 2회 · 12/24개월</p></div></li><li><div class="pl__im"><span>안마의자</span><img src="img/cmc_a550_g_t_bs.webp" alt=""></div><div class="pl__bd"><h3>코지마 안마의자</h3><code>CMC-A550(G)(T)_BS</code><p class="pl__fee"><small>하루 약</small><b>3,701<i>원</i></b><u>월 구독료 111,036원</u></p><dl><div><dt>Hi구독 플러스 6구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 91,036원</dd></div></dl><p class="pl__sv">발패드 교체 1회 · 24개월</p></div></li><li><div class="pl__im"><span>노트북</span><img src="img/nt740vjk_kc38g_pkg.webp" alt=""></div><div class="pl__bd"><h3>갤럭시 북6</h3><code>NT740VJK-KC38G</code><p class="pl__fee"><small>하루 약</small><b>1,678<i>원</i></b><u>월 구독료 50,341원</u></p><dl><div><dt>Hi구독 플러스 3구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 30,341원</dd></div></dl><p class="pl__sv">데미지케어 1년(자기부담금 20%) · A/S 연장보증</p></div></li><li><div class="pl__im"><span>식기세척기</span><img src="img/cdw_bsgl14bwe.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 STEAM100 식기세척기 14인용</h3><code>CDW-BSGL14BWE</code><p class="pl__fee"><small>하루 약</small><b>1,102<i>원</i></b><u>월 구독료 33,052원</u></p><dl><div><dt>Hi구독 플러스 2구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 13,052원</dd></div></dl><p class="pl__sv">부분 분해 클리닝 2회 · 18/36개월</p></div></li><li class="fill fill--dh" style="--ds:1"><div class="fill__in"><p class="fill__k">방문 예약 프로모션</p><p class="fill__h">예약하고 오시면 지원금도, 사은품도</p><p class="fill__n"><b>+더</b><i></i></p><p class="fill__s">예약 고객 전용 혜택은 방문 상담 때 공개합니다</p><div class="orun"><p class="orun__k"><b>OPEN RUN</b><span>달려오는 중</span></p><div class="orun__tr"><span class="orun__p p1"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p2"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p3"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p4"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p5"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__door"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg><i>구독존</i></span></div></div><a class="nbtn" href="https://m.booking.naver.com/booking/6/bizes/YULLYANG" target="_blank" rel="noopener"><span class="nbtn__t">오픈런 예약</span><span class="nbtn__lane"><span class="nbtn__run r1"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r2"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r3"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span></span><span class="nbtn__go"><b></b><b></b><b></b></span></a></div></li></ul>
+    <p class="fine">순위는 하이마트 구독 판매(2026.10.29~11.30) 기준입니다. 월 구독료는 본사 구독상품 가격조회(2026.11.30, 36개월, 관리 서비스 포함) 기준입니다. 「Hi구독 플러스」 금액은 1구좌당 월 4만 원을 적립하고 36회 동안 월 2만 원을 지원받는 기준으로, 구독료를 덮는 구좌 수만큼 매달 적립이 필요합니다. 제휴카드 할인은 전월 70만 원 이용 시 월 2만 원(구독료 한도)입니다. 두 혜택을 함께 받을 수 있는지는 매장에서 안내합니다.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="water">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n rv"><b>05</b>정수기 특화</p>
+    <h2 class="rv">정수기 렌탈이 끝났다면<br><em>최대 30만 원</em></h2>
+    <p class="sec__d rv">쿠쿠 정수기 구독존 전용 모델 기준 고객 혜택입니다.</p>
+    </div>
+    <div class="sec__b">
+    <table class="tbl rv">
+      <tr><th>전용 모델 혜택</th><td><b>최대 30만 원</b><small>쿠쿠 정수기 구독존 전용 모델</small></td></tr>
+      <tr><th>Hi구독 플러스 2구좌</th><td><b>정수기 구독료 0원</b><small>월 4만 원 지원 · 지원 합계 144만 원</small></td></tr>
+      <tr><th>고장 났을 때</th><td><b>수리 1회 5,000원</b><small>정수기 평균 수리비 19만 원 → 올케어 부담금</small></td></tr>
+      <tr><th>교체 시기 안내</th><td><b>렌탈 끝나기 전에 먼저 연락</b><small>남은 기간만 알려 주시면 바꿀 때 알려 드립니다</small></td></tr>
+    </table>
+    <p class="cnt rv"><b>4</b>개 브랜드 · 쿠쿠 · 삼성 · 코웨이 · LG를 한 자리에서 비교</p>
+    <ul class="pl rv"><li><div class="pl__im"><span>쿠쿠</span><img src="img/36l_cp_ams100ewh_self.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 인스퓨어 MINI100 정수기</h3><code>CP-AMS100EWH</code><p class="pl__fee"><small>하루 약</small><b>1,236<i>원</i></b><u>월 구독료 37,091원</u></p><dl><div><dt>Hi구독 플러스 2구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 17,091원</dd></div></dl></div></li><li><div class="pl__im"><span>쿠쿠</span><img src="img/cp_abs100gwt.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 스팀100</h3><code>CP-ABS100GWT</code><p class="pl__fee"><small>하루 약</small><b>1,192<i>원</i></b><u>월 구독료 35,753원</u></p><dl><div><dt>Hi구독 플러스 2구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 15,753원</dd></div></dl></div></li><li><div class="pl__im"><span>쿠쿠</span><img src="img/cp_ts100gwh.webp" alt=""></div><div class="pl__bd"><h3>쿠쿠 초고온수 정수기</h3><code>CP-TS100GWH</code><p class="pl__fee"><small>하루 약</small><b>1,104<i>원</i></b><u>월 구독료 33,110원</u></p><dl><div><dt>Hi구독 플러스 2구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 13,110원</dd></div></dl></div></li><li><div class="pl__im"><span>삼성</span><img src="img/rwp70f15anw.webp" alt=""></div><div class="pl__bd"><h3>삼성 냉온정 정수기</h3><code>RWP70F15ANW</code><p class="pl__fee"><small>하루 약</small><b>1,981<i>원</i></b><u>월 구독료 59,434원</u></p><dl><div><dt>Hi구독 플러스 3구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 39,434원</dd></div></dl></div></li><li><div class="pl__im"><span>삼성</span><img src="img/rwp54421bf7m.webp" alt=""></div><div class="pl__bd"><h3>삼성 냉온정 직수 정수기</h3><code>RWP54421BF7M</code><p class="pl__fee"><small>하루 약</small><b>1,753<i>원</i></b><u>월 구독료 52,582원</u></p><dl><div><dt>Hi구독 플러스 3구좌</dt><dd>월 0원</dd></div><div><dt>제휴카드 할인 시</dt><dd>월 32,582원</dd></div></dl></div></li><li><div class="pl__im"><span>코웨이</span><img src="img/coway_icon_pro.webp" alt=""></div><div class="pl__bd"><h3>코웨이 아이콘 프로</h3><code>CHP-7212N</code><p class="pl__fee pl__fee--ask"><small>렌탈·구독 요금</small><b>매장 비교</b><u>브랜드별 조건을 나란히 비교해 드립니다</u></p><ul class="pl__chips"><li>쿠쿠·삼성과 한 번에 비교</li><li>설치일 맞춤 상담</li><li>방문 예약 혜택 더</li></ul></div></li><li><div class="pl__im"><span>LG</span><img src="img/lg_wd523vct.webp" alt=""></div><div class="pl__bd"><h3>LG 퓨리케어 정수기</h3><code>WD523VCT</code><p class="pl__fee pl__fee--ask"><small>렌탈·구독 요금</small><b>매장 비교</b><u>브랜드별 조건을 나란히 비교해 드립니다</u></p><ul class="pl__chips"><li>쿠쿠·삼성과 한 번에 비교</li><li>설치일 맞춤 상담</li><li>방문 예약 혜택 더</li></ul></div></li><li class="fill" style="--ds:2"><div class="fill__in"><p class="fill__k">정수기 바꿀 때</p><p class="fill__h">쿠쿠 전용 모델 혜택</p><p class="fill__n"><b>30</b><i>만 원까지</i></p><p class="fill__s">Hi구독 플러스 2구좌면 정수기 구독료 월 0원</p><div class="orun"><p class="orun__k"><b>OPEN RUN</b><span>달려오는 중</span></p><div class="orun__tr"><span class="orun__p p1"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p2"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p3"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p4"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__p p5"><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="orun__door"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg><i>구독존</i></span></div></div><a class="nbtn" href="https://m.booking.naver.com/booking/6/bizes/YULLYANG" target="_blank" rel="noopener"><span class="nbtn__t">오픈런 예약</span><span class="nbtn__lane"><span class="nbtn__run r1"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r2"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r3"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span></span><span class="nbtn__go"><b></b><b></b><b></b></span></a></div></li></ul>
+    </div>
+  </div>
+</section>
+<section class="sec sec--soft">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n rv"><b>06</b>인터넷·TV</p>
+    <h2 class="rv">3년 약정이 끝났다면<br><em>최대 142만 원</em></h2>
+    <p class="sec__d rv">인터넷과 TV에 휴대폰까지 묶었을 때의 혜택입니다. 통신 3사 조건을 매장에서 비교해 드립니다.</p>
+    </div>
+    <div class="sec__b">
+    <ul class="sum rv">
+      <li><span>인터넷 1GB + TV ALL<small>SK브로드밴드 기준</small></span><b>102<i>만 원</i></b></li>
+      <li><span>SKT 휴대폰 결합<small>69요금제 이상</small></span><b>+40<i>만 원</i></b></li>
+      <li class="tot"><span>최대 혜택</span><b>142<i>만 원</i></b></li>
+    </ul>
+    <ul class="chips"><li>SKT</li><li>KT</li><li>LG U+</li></ul>
+    <p class="fine">통신사·상품·약정 조건에 따라 달라집니다.</p>
+    </div>
+  </div>
+</section>
+<section class="sec sec--soft">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n rv"><b>07</b>중고폰 매입·판매</p>
+    <h2 class="rv">쓰던 폰은 <em>최대 94만 원</em>,<br>중고폰은 <em>120만 원 보장</em></h2>
+    <p class="sec__d rv">새 휴대폰을 살 때 쓰던 폰을 매입해 드리고, 검수를 마친 중고폰도 판매합니다.</p>
+    </div>
+    <div class="sec__b">
+    <h3 class="sub3" style="margin-top:22px">쓰던 폰 매입 · <em>확정 당일 지급</em></h3>
+    <ol class="steps">
+      <li class="rv"><i>1</i><div><b>상태 보기</b><span>외관·디스플레이·기본 기능을 확인합니다.</span></div></li>
+      <li class="rv"><i>2</i><div><b>전문 프로그램 검수</b><span>배터리·센서, 분실·도난 여부를 조회합니다.</span></div></li>
+      <li class="rv"><i>3</i><div><b>등급·매입가 안내</b><span>검수 결과 등급으로 금액을 확정합니다.</span></div></li>
+      <li class="rv"><i>4</i><div><b>데이터 이동·삭제 후 당일 지급</b><span>개인정보 삭제 리포트를 함께 드립니다.</span></div></li>
+    </ol>
+    <div class="two">
+      <div class="box rv">
+        <h3><i>준비</i>오시기 전에</h3>
+        <ul><li>구글·애플 계정 로그아웃</li><li>화면 잠금 비밀번호 해제</li><li>사진·연락처 백업</li></ul>
+      </div>
+      <div class="box rv">
+        <h3><i>안내</i>매입 조건</h3>
+        <ul><li>새 휴대폰 구매 고객 대상</li><li>매입가는 기종·검수 등급에 따라 매장에서 확정</li><li>최대 94만 원은 율량점 안내 기준 최대 보상</li></ul>
+      </div>
+    </div>
+    <h3 class="sub3">검수 끝난 중고폰 판매 · <em>수리비 120만 원 보장</em></h3>
+    <table class="tbl rv">
+      <tr><th>수리비 보장</th><td><b>1년 동안 연 최대 120만 원</b><small>중고 모바일 연장 보증 보험 · 6회까지</small></td></tr>
+      <tr><th>상태 등급</th><td><span class="grade"><i>M</i><i>S</i><i>A</i><i>B</i><i>C</i></span><b>등급 공개</b><small>전문 프로그램 검수 결과 · 왼쪽일수록 깨끗합니다</small></td></tr>
+      <tr><th>리포트</th><td><b>검수·삭제 통합 리포트 제공</b><small>검수 결과와 개인정보 삭제 내역</small></td></tr>
+      <tr><th>선택약정</th><td><b>중고폰도 가입 가능</b><small>가능 여부는 단말 조회 후 안내</small></td></tr>
+    </table>
+    <p class="fine">중고폰은 판매되면 빠지므로 보유 기종과 금액은 매장에서 안내합니다. 상태는 매장에서 직접 보고 고르실 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n rv"><b>08</b>가전수리 올케어</p>
+    <h2 class="rv">5만 원 한 번에<br><em>수리비 200만 원</em></h2>
+    <p class="sec__d rv">어디서 샀든, 몇 년 썼든 우리 집 가전 34개 품목을 2년 동안 지원하는 서비스입니다.</p>
+    </div>
+    <div class="sec__b">
+    <table class="tbl rv">
+      <tr><th>이용료</th><td><b>50,000원</b><small>한 번 결제로 2년 이용 · 카드 최대 24개월 무이자</small></td></tr>
+      <tr><th>지원 한도</th><td><b>연 100만 원</b><small>2년 최대 200만 원 · 횟수 제한 없음</small></td></tr>
+      <tr><th>고객 부담금</th><td><b>수리 1회 5,000원</b><small>제조일 10년이 지난 제품은 1회 50,000원</small></td></tr>
+      <tr><th>실제 수리비</th><td><b>TV 평균 53만 원 → 5,000원</b><small>노트북 37만 · 안마의자 34만 · 에어컨 21만 · 정수기 19만 원</small></td></tr>
+    </table>
+    <a class="more" href="https://pf.kakao.com/_YULLYANG/chat" target="_blank" rel="noopener">가전수리 올케어 자세히 보기<i class="arw"></i></a>
+    <p class="fine">평균 수리비는 2023.11~2026.7 실제 지급 기준(공식 리플릿)입니다. 가입 뒤 60일은 대기 기간입니다. 렌탈·구독·리스 제품은 올케어 대상에서 제외됩니다.</p>
+    </div>
+  </div>
+</section>
+<section class="sec sec--soft">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n rv"><b>09</b>가입 전 확인</p>
+    <h2 class="rv">상담 전에<br><em>알아 두실 내용</em>입니다</h2>
+    </div>
+    <div class="sec__b">
+    <div class="two">
+      <div class="box rv">
+        <h3><i>안내</i>Hi구독 플러스</h3>
+        <ul>
+          <li>최대 576만 원은 8구좌 기준입니다(1구좌 월 2만 원 × 36회, 구좌당 월 4만 원 적립, 구독료 한도 안에서 지원)</li>
+          <li>웅진프리드라이프 상조 서비스와 포인트 구매 계약이 결합된 상품이며 금융상품이 아닙니다</li>
+          <li>지원 혜택은 상조 서비스 미이용 및 납부 완료 고객에 한합니다</li>
+          <li>중도 해지 시 해약환급금은 납입금보다 적거나 없을 수 있습니다</li>
+        </ul>
+      </div>
+      <div class="box box--no rv">
+        <h3><i>조건</i>금액 기준</h3>
+        <ul>
+          <li>월 구독료는 본사 가격표(2026.11.30), 휴대폰은 12월 행사, 그 밖의 혜택은 2026.11.13 안내 기준이며 이후 달라질 수 있습니다</li>
+          <li>인터넷·TV 최대 142만 원은 SK브로드밴드 1GB + TV ALL 102만 원과 SKT 휴대폰 결합(69요금제 이상) 40만 원 기준입니다</li>
+          <li>제휴카드 할인은 전월 이용 실적 조건이 있습니다</li>
+          <li>최종 조건은 매장 상담과 계약서를 따릅니다</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+<section class="sec join" id="join">
+  <div class="w">
+    <div class="sec__h">
+    <p class="sec__n"><b>10</b>문의 안내</p>
+    <h2>내 혜택,<br><em>카카오톡으로 먼저</em> 물어보세요</h2>
+    <p class="sec__d">가전·정수기·인터넷·휴대폰, 쓰고 계신 것만 알려 주시면 받을 수 있는 금액을 계산해 드립니다.</p>
+    </div>
+    <div class="sec__b">
+        <dl class="store">
+      <div><dt>매장</dt><dd>롯데하이마트 율량점</dd></div>
+      <div><dt>주소</dt><dd>충북 청주시 청원구 주성로 158 (율량동)</dd></div>
+      <div><dt>영업시간</dt><dd>매장 문의 (043-218-6677)</dd></div>
+      <div><dt>전화</dt><dd><a href="tel:0432186677">043-218-6677</a></dd></div>
     </dl>
     <div class="btns">
-      <a class="btn" id="callBtn" href="#">📞 전화</a>
-      <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">🗺️ 길찾기</a>
-      <button class="btn" id="shareBtn" type="button">🔗 공유</button>
+      <a class="btn btn--k" href="https://pf.kakao.com/_YULLYANG/chat" target="_blank" rel="noopener">카톡 문의<span class="tap"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.84 15.87l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span></a>
+      <a class="nbtn nbtn--btn" href="https://m.booking.naver.com/booking/6/bizes/YULLYANG" target="_blank" rel="noopener"><span class="nbtn__t"><small>오픈런 방문예약하고</small>추가혜택 받기</span><span class="nbtn__lane"><span class="nbtn__run r1"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r2"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r3"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span></span><span class="nbtn__go"><b></b><b></b><b></b></span></a>
+      <a class="btn btn--w" href="tel:0432186677">매장에 전화</a>
+      <a class="btn btn--l" href="https://m.map.naver.com/search2/search.naver?query=%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%9C%A8%EB%9F%89%EC%A0%90" target="_blank" rel="noopener">위치 보기</a>
     </div>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <section class="block">
-    <div class="eyebrow">FAQ</div>
-    <h2>자주 묻는 질문</h2>
-    <details><summary>플친 추가는 무료인가요?</summary><p>네, 카카오톡 채널 추가는 무료예요. 원하지 않으면 언제든 채널 차단으로 수신을 멈출 수 있어요.</p></details>
-    <details><summary>쿠폰은 어떻게 사용하나요?</summary><p>채널 채팅방에서 받은 쿠폰 화면을 매장 계산 시 직원에게 보여주세요. 사용 조건은 쿠폰마다 다를 수 있어요.</p></details>
-    <details><summary>방문 전에 재고를 확인할 수 있나요?</summary><p>채팅으로 모델명을 남겨 주시면 재고와 전시 여부를 확인해 답변드려요.</p></details>
-    <details><summary>메시지가 너무 자주 오지 않나요?</summary><p>꼭 필요한 행사·혜택 소식 위주로 보내드려요.</p></details>
-  </section>
+<footer><div class="w">
+  <img src="kit/ci/ci_ko_red.svg" alt="롯데하이마트">
+  <p>롯데하이마트 율량점 안내 페이지입니다. Hi구독 플러스는 웅진프리드라이프 상조 서비스와 포인트 구매 계약이 결합된 상품으로 금융상품이 아니며, 지원 혜택은 상조 서비스 미이용 및 납부 완료 고객에 한하고 중도 해지 시 해약환급금은 납입금보다 적거나 없을 수 있습니다. 월 구독료는 본사 구독상품 가격조회(2026.11.30, 36개월) 기준, 인기 모델 순위는 하이마트 구독 판매(2026.10.29~11.30) 기준, 휴대폰은 12월 모바일 대전 기준, 구독 지원금 576만 원은 Hi구독 플러스(구독프리드) 8구좌 기준, 인터넷·TV 142만 원은 SK브로드밴드 1GB + TV ALL과 SKT 휴대폰 결합(69요금제 이상) 기준, 그 밖의 가격·혜택은 2026.11.13 기준입니다. 최종 조건은 매장 상담과 계약서를 따릅니다.</p>
+</div></footer>
 
-  <footer>
-    <p><b>롯데하이마트 율량점</b></p>
-    <p id="footAddr"></p>
-    <p style="margin-top:8px">본 페이지는 율량점 카카오톡 채널 안내용 페이지입니다.</p>
-  </footer>
-</div>
-
-<div class="dock">
-  <a class="cta js-kakao" href="#">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.85 1.87 5.35 4.68 6.77-.2.74-.74 2.7-.85 3.12-.13.52.19.51.4.37.17-.11 2.65-1.8 3.72-2.53.67.1 1.35.15 2.05.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
-    플친 추가하고 쿠폰 받기
-  </a>
-</div>
-<div class="toast" id="toast"></div>
+<div class="dock"><div>
+  <span class="tip">예약 고객 추가 지원금·사은품</span>
+  <a class="nbtn nbtn--dock" href="https://m.booking.naver.com/booking/6/bizes/YULLYANG" target="_blank" rel="noopener"><span class="nbtn__t">오픈런 예약</span><span class="nbtn__lane"><span class="nbtn__run r1"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r2"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span class="nbtn__run r3"><i></i><u></u><u></u><svg class="runner" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span></span><span class="nbtn__go"><b></b><b></b><b></b></span></a>
+  <a class="dk" href="https://pf.kakao.com/_YULLYANG/chat" target="_blank" rel="noopener">카톡 문의<span class="tap"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.84 15.87l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span></a>
+</div></div>
 
 <script>
-/* ===================== 여기만 수정하세요 ===================== */
-const STORE = {
-  // 카카오톡 채널 관리자센터 > 채널 URL (예: https://pf.kakao.com/_AbCdE)
-  kakaoChannelUrl: "https://pf.kakao.com/_XXXXXX",
-  address: "충북 청주시 청원구 주성로 158 (율량동)",
-  hours:   "매장 전화로 확인해 주세요",   // TODO: 실제 영업시간으로 교체 (예: "매일 10:00 ~ 21:00")
-  phone:   "043-218-6677",
-  parking: "매장 문의",                   // TODO: 실제 주차 안내로 교체
-  mapQuery:"롯데하이마트 율량점",
-  eventsTitle: "12월 율량점 행사",
-  events: [
-    { icon:"❄️", badge:"플친 전용", title:"겨울 난방가전 특가",   desc:"전기히터·온수매트·가습기 플친 추가 할인" },
-    { icon:"🧺", badge:"인기",      title:"세탁기·건조기 세트",   desc:"세트 구매 시 사은품 증정 (재고 소진 시 종료)" },
-    { icon:"📺", badge:"",          title:"연말 TV 교체 찬스",    desc:"구형 TV 회수 + 설치 상담 무료" },
-    { icon:"🎁", badge:"신규",      title:"첫 방문 플친 웰컴 쿠폰", desc:"채널 추가 후 채팅방에서 쿠폰 받기" }
-  ]
-};
-/* ============================================================ */
-
-const $ = id => document.getElementById(id);
-document.querySelectorAll(".js-kakao").forEach(a => { a.href = STORE.kakaoChannelUrl; a.target = "_blank"; a.rel = "noopener"; });
-$("addr").textContent = STORE.address;  $("footAddr").textContent = STORE.address;
-$("hours").textContent = STORE.hours;   $("phone").textContent = STORE.phone;
-$("parking").textContent = STORE.parking;
-$("callBtn").href = "tel:" + STORE.phone.replace(/[^0-9]/g, "");
-$("mapBtn").href = "https://map.kakao.com/link/search/" + encodeURIComponent(STORE.mapQuery);
-$("eventsTitle").textContent = STORE.eventsTitle;
-$("eventList").innerHTML = STORE.events.map(e => `
-  <div class="event"><div class="ico">${e.icon}</div>
-    <div><h3>${e.badge ? `<span class="badge">${e.badge}</span>` : ""}${e.title}</h3><p>${e.desc}</p></div></div>`).join("");
-
-function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
-$("shareBtn").addEventListener("click", async () => {
-  const data = { title: document.title, text: "롯데하이마트 율량점 플친 추가하고 혜택 받기", url: location.href };
-  try {
-    if (navigator.share) await navigator.share(data);
-    else { await navigator.clipboard.writeText(location.href); toast("링크가 복사됐어요"); }
-  } catch (_) {}
-});
+['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+(function(){
+  var still=/[?&]still=1/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(still||!('IntersectionObserver' in window))return;
+  var root=document.documentElement;root.classList.add('anim');
+  function each(s,f,c){[].forEach.call((c||document).querySelectorAll(s),f)}
+  each('.tbl,.pics,.chips,.steps,.box ul,.pl,.rows,.sum',function(g){[].forEach.call(g.querySelectorAll(g.tagName==='TABLE'?'tr':':scope>li'),function(el,i){el.style.setProperty('--i',i)})});
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+$)/g,',')}
+  function count(el,delay){var to=+el.getAttribute('data-count'),t0=null,d=to>1000?1100:800;el.textContent='0';
+    setTimeout(function(){requestAnimationFrame(function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(to*e));if(k<1)requestAnimationFrame(step)})},delay||0)}
+  each('.facts [data-count]',function(el,i){count(el,1100+i*100)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');each('[data-count]',function(c){count(c,150)},e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  each('.rv',function(el){io.observe(el)});
+  var dock=document.querySelector('.dock');function sc(){var y=window.scrollY||root.scrollTop;dock.classList.toggle('on',y>260);dock.classList.toggle('early',y<1500)}
+  addEventListener('scroll',sc,{passive:true});sc();
+  new IntersectionObserver(function(es){dock.classList.toggle('near',es[0].isIntersecting)}).observe(document.querySelector('.btns'));
+})();
 </script>
 </body>
 </html>
