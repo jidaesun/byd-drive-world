@@ -7,7 +7,7 @@ Vercel에서 Root Directory를 `himart-yullyang`로 지정하면 빌드 없이 �
 | 찾을 값 | 바꿀 내용 |
 |---|---|
 | ~~카카오톡 채널~~ | 반영 완료: `https://pf.kakao.com/_xbfUtxl/chat` |
-| `https://m.booking.naver.com/booking/6/bizes/YULLYANG` | 율량점 네이버 예약 주소 (6곳) |
+| ~~네이버 예약~~ | 사용 안 함: 상담 버튼은 모두 카톡 채팅방으로 연결 |
 | `https://YULLYANG-SITE.vercel.app/` | 배포 후 실제 주소 (canonical, og:url, og:image) |
 | `매장 문의 (043-218-6677)` | 실제 영업시간 |
 
