@@ -181,9 +181,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .telco span{flex:1;text-align:center;font-size:12.5px;font-weight:800;padding:8px 0;border-radius:10px;background:#fff;border:1px solid var(--line)}
 
 /* 휴대폰 탭 */
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:#EAE4DC;border-radius:14px;padding:4px;margin-top:18px}
-.tabs button{height:42px;border-radius:11px;font-size:14px;font-weight:800;color:var(--ink2)}
-.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .pane{margin-top:12px}
 .pane[hidden]{display:none}
 .big2{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
@@ -390,12 +387,8 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
 
   <section class="sec" id="phone">
     <p class="sec__k">휴대폰</p>
-    <h2>쓰던 폰은 팔고,<br>검수된 폰은 안심하고</h2>
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" aria-controls="p-sell" id="t-sell" type="button">쓰던 폰 팔기</button>
-      <button role="tab" aria-selected="false" aria-controls="p-buy" id="t-buy" type="button">중고폰 사기</button>
-    </div>
-    <div class="pane box" id="p-sell" role="tabpanel" aria-labelledby="t-sell">
+    <h2>새 폰 살 때,<br>쓰던 폰은 제값 받고 파세요</h2>
+    <div class="pane box mt16" id="p-sell">
       <div class="big2"><p>새 휴대폰 구매 시<br>쓰던 폰 매입</p><b class="big2__t">최대 금액<br>보장</b></div>
       <ol class="flow">
         <li><b>외관·화면 확인</b><span>외관, 디스플레이, 기본 기능을 먼저 봐요</span></li>
@@ -405,17 +398,7 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
       </ol>
       <ul class="chk"><strong>오시기 전에 해 두세요</strong><li>구글·애플 계정 로그아웃</li><li>화면 잠금 해제</li><li>사진·연락처 백업</li></ul>
     </div>
-    <div class="pane box" id="p-buy" role="tabpanel" aria-labelledby="t-buy" hidden>
-      <div class="big2"><p>검수 끝난 중고폰<br>1년 수리비 보장 최대</p><b class="num">120<small>만 원</small></b></div>
-      <p class="fine" style="margin-top:14px;color:var(--ink2)">상태 등급 (왼쪽일수록 깨끗해요)</p>
-      <div class="grade"><span>M</span><span>S</span><span>A</span><span>B</span><span>C</span></div>
-      <ul class="kv">
-        <li><span>수리비 보장</span><b>연 최대 120만 원 · 6회까지</b></li>
-        <li><span>리포트</span><b>검수 결과 + 개인정보 삭제 내역</b></li>
-        <li><span>선택약정</span><b>중고폰도 가능 (단말 조회 후)</b></li>
-      </ul>
-    </div>
-    <p class="fine">매입가는 기종과 검수 등급에 따라 매장에서 정해져요. 중고폰은 판매되면 빠지니 보유 기종은 카톡으로 물어봐 주세요.</p>
+    <p class="fine">매입가는 기종과 검수 등급에 따라 매장에서 정해져요. 내 폰 예상 금액은 카톡으로 먼저 물어봐 주세요.</p>
   </section>
 
   <section class="sec" id="care">
@@ -579,8 +562,6 @@ $("#wbody").innerHTML=WATER.map(function(w){
     (w.fee?('월 '+won(w.fee)+'원<small>플러스 '+w.plus+'구좌 → 월 0원</small>'):'매장 비교<small>조건 나란히 비교</small>')+'</td></tr>';
 }).join("");
 
-/* 휴대폰 탭 */
-$$('[role="tab"]').forEach(function(t){t.onclick=function(){$$('[role="tab"]').forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on})}});
 
 watch($$(".up"));
 
