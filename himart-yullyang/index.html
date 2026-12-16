@@ -47,6 +47,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav a{flex:none;font-size:13px;font-weight:600;color:var(--ink2);padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
 .nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
+/* 첫 세일 배너 */
+.sale{position:relative;display:block;margin-top:6px;height:176px;border-radius:26px;overflow:hidden;color:#2b0a17;background:#ffb9a8;isolation:isolate}
+.sale img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-1}
+.sale img+img{animation:saledawn 2.4s 1.4s ease-in-out both}
+.sale__t{display:block;padding:18px 18px 0;animation:saleink 1.4s 2s both}
+.sale__t small{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.sale__t small i{font-style:normal;background:#4a0f26;color:#fff;border-radius:999px;padding:2px 10px}
+.sale__t b{display:block;margin-top:4px;font-size:30px;line-height:1.2;font-weight:850;letter-spacing:-.045em}
+.sale__go{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 18px;background:rgba(74,15,38,.94);color:#fff;font-size:14.5px;font-weight:700}
+.sale__go svg{flex:none;width:18px;height:18px;fill:none;stroke:#fdd22b;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:salego 1.3s ease-in-out infinite}
+.sale[hidden],.nav a[hidden]{display:none}
+@keyframes saledawn{to{opacity:0}}@keyframes saleink{from{color:#fff}}@keyframes salego{50%{transform:translateX(5px)}}
+
 /* 히어로 */
 .hero{position:relative;margin-top:6px;padding:40px 18px 22px;border-radius:30px;overflow:hidden;color:#fff;
   background:radial-gradient(120% 80% at 85% 0%,#1F6E52 0%,transparent 60%),radial-gradient(90% 70% at 0% 100%,#12503B 0%,transparent 65%),var(--pine)}
@@ -261,7 +274,7 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
 /* 등장 효과 */
 .js .up{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
 .js .up.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .up{opacity:1;transform:none;transition:none}.lights i,.shine-text,.spark,.sec__k::before,.btn--kakao::after{animation:none!important}.spark{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.sale img+img{opacity:0;animation:none}.sale__t,.sale__go svg{animation:none}.js .up{opacity:1;transform:none;transition:none}.lights i,.shine-text,.spark,.sec__k::before,.btn--kakao::after{animation:none!important}.spark{opacity:.8}}
 @media (min-width:700px){.page,.nav{max-width:560px}}
 </style>
 </head>
@@ -273,11 +286,17 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
     <a class="hd__call" href="tel:01099574488"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>전화 상담</a>
   </div>
   <nav class="nav" aria-label="바로가기">
-    <a href="#models">구독료 보기</a><a href="#benefit">혜택 영수증</a><a href="#news">12월 소식</a><a href="#water">정수기</a><a href="#net">인터넷·TV</a><a href="#phone">휴대폰</a><a href="#care">수리 올케어</a><a href="#visit">매장</a>
+    <a href="/sale/" data-sale>2027 첫 세일</a><a href="#models">구독료 보기</a><a href="#benefit">혜택 영수증</a><a href="#news">12월 소식</a><a href="#water">정수기</a><a href="#net">인터넷·TV</a><a href="#phone">휴대폰</a><a href="#care">수리 올케어</a><a href="#visit">매장</a>
   </nav>
 </header>
 
 <main class="page">
+
+  <a class="sale" href="/sale/" data-sale>
+    <img src="/sale/dawn-w.jpg" alt=""><img src="/sale/night-w.jpg" alt="">
+    <span class="sale__t"><small>1월 8일(금)~11일(월) <i id="saleD">행사 예정</i></small><b>2027년 첫 세일</b></span>
+    <span class="sale__go">점장할인 20만 원+α, 선착순 20분<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
 
   <section class="hero">
     <canvas class="snow" id="snow" aria-hidden="true"></canvas>
@@ -485,6 +504,15 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
 </div>
 
 <script>
+/* 첫 세일 배너: 남은 날짜 표시, 행사가 끝나면 자동으로 숨김 */
+(function(){
+  var start=Date.parse("2027-01-08T00:00+09:00"),end=Date.parse("2027-01-11T20:00+09:00"),now=Date.now();
+  var left=Math.ceil((start-now)/864e5),d=document.getElementById("saleD");
+  if(d)d.textContent=left>0?"D-"+left:"진행 중";
+  if(now>end)document.querySelectorAll("[data-sale]").forEach(function(e){e.hidden=true});
+})();
+</script>
+<script>
 /* ================= 여기만 고치면 됩니다 ================= */
 var KAKAO = "https://pf.kakao.com/_xbfUtxl/chat";
 var MAP   = "https://m.map.naver.com/search2/search.naver?query=" + encodeURIComponent("롯데하이마트 율량점");
@@ -566,7 +594,7 @@ $("#wbody").innerHTML=WATER.map(function(w){
 watch($$(".up"));
 
 /* 하단 바 + 바로가기 강조 */
-var bar=$("#bar"),navs=$$(".nav a"),secs=navs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+var bar=$("#bar"),navs=$$('.nav a[href^="#"]'),secs=navs.map(function(a){return document.querySelector(a.getAttribute("href"))});
 function onScroll(){
   bar.classList.toggle("on",window.scrollY>420);
   var idx=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<140)idx=i});
