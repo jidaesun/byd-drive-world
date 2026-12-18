@@ -13,5 +13,5 @@
 ## 2027 첫 세일 페이지 (`sale/`)
 - 주소: https://yullyang-subzone-guide.onrender.com/sale/
 - 매장 정보는 `sale/index.html` 아래쪽 `SHOP`, 하루 구독료는 `DAY`, 입주 단지는 `APT`, 행사 기간은 `EV`
-- 행사가 끝나면(2027-01-11 20:00) 세일 탭은 자동으로 숨겨짐
+- 행사가 끝나면(2027-01-03 20:00) 세일 탭은 자동으로 숨겨짐
 - 구독상담소 첫 화면의 세일 배너와 메뉴는 `index.html`의 `data-sale`. 행사 종료 후 자동으로 숨겨짐
