@@ -294,7 +294,7 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
 
   <a class="sale" href="/sale/" data-sale>
     <img src="/sale/dawn-w.jpg" alt=""><img src="/sale/night-w.jpg" alt="">
-    <span class="sale__t"><small>1월 8일(금)~11일(월) <i id="saleD">행사 예정</i></small><b>2027년 첫 세일</b></span>
+    <span class="sale__t"><small>1월 1일(금)~3일(일) <i id="saleD">행사 예정</i></small><b>2027년 첫 세일</b></span>
     <span class="sale__go">점장할인 20만 원+α, 선착순 20분<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>
 
@@ -506,7 +506,7 @@ footer p{margin-top:10px;font-size:11.5px;line-height:1.65;color:var(--mute)}
 <script>
 /* 첫 세일 배너: 남은 날짜 표시, 행사가 끝나면 자동으로 숨김 */
 (function(){
-  var start=Date.parse("2027-01-08T00:00+09:00"),end=Date.parse("2027-01-11T20:00+09:00"),now=Date.now();
+  var start=Date.parse("2027-01-01T00:00+09:00"),end=Date.parse("2027-01-03T20:00+09:00"),now=Date.now();
   var left=Math.ceil((start-now)/864e5),d=document.getElementById("saleD");
   if(d)d.textContent=left>0?"D-"+left:"진행 중";
   if(now>end)document.querySelectorAll("[data-sale]").forEach(function(e){e.hidden=true});
