@@ -80,9 +80,13 @@ class LogicTest {
         assertThrows(IllegalArgumentException::class.java) { ReadOnly.method(String::class.java, "setInt") }
     }
 
-    @Test fun `매니페스트에 차량 쓰기 권한이 없다`() {
+    @Test fun `안전 관련 차량 쓰기 권한은 없고 문 잠금만 쓰기다`() {
         val m = File("src/main/AndroidManifest.xml").readText()
-        assertFalse(Regex("BYDAUTO_\\w+_SET\"").containsMatchIn(m))
+        // 방향지시등·조향·제동·전조등 등은 쓰기(SET/COMMON) 선언이 없어야 한다.
+        for (p in listOf("LIGHT", "SIGNAL", "ADAS", "SPEED", "GEARBOX", "BODYWORK", "ENGINE", "POWER"))
+            assertFalse(p, Regex("BYDAUTO_${p}\\w*_(SET|COMMON)\"").containsMatchIn(m))
+        // 쓰기로 허용된 BYDAUTO SET 권한은 문 잠금 하나뿐이어야 한다.
+        assertEquals(listOf("BYDAUTO_DOOR_LOCK_SET"), Regex("BYDAUTO_\\w+_SET").findAll(m).map { it.value }.toList())
     }
 
     @Test fun `개인 식별 값을 지운다`() {
@@ -113,4 +117,24 @@ class TurnFallbackTest {
         val r = mapOf(TurnSignal.OFF to s("1"), TurnSignal.LEFT to s("2"), TurnSignal.RIGHT to s("4"), TurnSignal.HAZARD to s("6"))
         assertEquals(Status.OK, Evaluator.turn(r).status)
     }
+}
+
+class DoorLockTest {
+    private fun car(v: Int) = FakeVehicleReader(mutableMapOf("dev.lock1" to v.toString()))
+    @Test fun `열기 확인되면 됨`() {
+        val a = FakeDoorLock(car(LockState.LOCK)).run(LockAttempt.Action.UNLOCK)
+        assertTrue(a.accepted); assertTrue(a.confirmed)
+        assertEquals(Status.OK, Evaluator.lockAction(a).status)
+        assertEquals(LockState.LOCK, a.before); assertEquals(LockState.UNLOCK, a.after)
+    }
+    @Test fun `명령은 받아도 상태가 안 바뀌면 안 됨`() {
+        // 잠그기는 거부하는 가짜: 상태가 안 바뀜
+        val a = FakeDoorLock(car(LockState.UNLOCK), worksForLock = false).run(LockAttempt.Action.LOCK)
+        assertFalse(a.confirmed); assertEquals(Status.FAIL, Evaluator.lockAction(a).status)
+    }
+    @Test fun `상태를 못 읽으면 일부`() {
+        val a = LockAttempt(LockAttempt.Action.LOCK, LockState.INVALID, LockState.INVALID, true, listOf())
+        assertEquals(Status.PARTIAL, Evaluator.lockAction(a).status)
+    }
+    @Test fun `안 해봤으면 NOT_RUN`() { assertEquals(Status.NOT_RUN, Evaluator.lockAction(null).status) }
 }

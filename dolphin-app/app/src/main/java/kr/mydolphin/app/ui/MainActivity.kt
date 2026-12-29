@@ -24,6 +24,7 @@ import kr.mydolphin.app.report.PhoneRssi
 import kr.mydolphin.app.report.Status
 import kr.mydolphin.app.vehicle.BydVehicleReader
 import kr.mydolphin.app.vehicle.Evaluator.Moment
+import kr.mydolphin.app.vehicle.LockAttempt
 import kr.mydolphin.app.vehicle.TurnSignal
 import java.io.File
 import java.text.SimpleDateFormat
@@ -107,12 +108,21 @@ class MainActivity : Activity() {
             }.toTypedArray()))
         })
 
-        list.addView(card("6. 폰 신호 세기", listOf("rssi"), "폰을 차 블루투스에 연결한 상태에서 누르고, 내 폰을 고르세요.").also {
+        list.addView(card("6. 문 잠그기 / 열기", listOf("doorControl"),
+            "주차하고 키를 지닌 채 누르세요. 누른 뒤 차가 실제로 잠겼는지 꼭 눈으로 확인하세요. " +
+            "돌핀에서 될지는 해봐야 알 수 있고, 안 될 수도 있습니다.").also {
+            it.addView(buttons(
+                "문 잠그기" to { run("문 잠그는 중…") { diag.doorAction(LockAttempt.Action.LOCK, ::progress) } },
+                "문 열기" to { run("문 여는 중…") { diag.doorAction(LockAttempt.Action.UNLOCK, ::progress) } },
+            ))
+        })
+
+        list.addView(card("7. 폰 신호 세기", listOf("rssi"), "폰을 차 블루투스에 연결한 상태에서 누르고, 내 폰을 고르세요.").also {
             it.addView(buttons("폰 고르기" to ::choosePhone))
         })
 
         summary = text("", 18f).apply { typeface = Typeface.MONOSPACE }
-        list.addView(card("7. 결과 저장", emptyList(), "Download/MyDolphin 폴더에 저장합니다. 자동으로 전송하지 않습니다.").also {
+        list.addView(card("8. 결과 저장", emptyList(), "Download/MyDolphin 폴더에 저장합니다. 자동으로 전송하지 않습니다.").also {
             it.addView(buttons("저장하기" to ::save, "공유하기" to ::share))
             it.addView(summary)
         })

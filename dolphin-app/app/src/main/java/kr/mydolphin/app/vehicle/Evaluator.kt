@@ -44,6 +44,19 @@ object Evaluator {
     /** 숫자가 아니거나 "값 없음"을 뜻하는 숫자인지. */
     fun isSentinel(v: Int) = v < 0 || v == 255 || v == 65534 || v == 65535
 
+
+    /** 문 잠금/열림 시도의 판정. 실제로 상태가 바뀐 것이 확인될 때만 "됨". */
+    fun lockAction(a: LockAttempt?): Verdict {
+        if (a == null) return Verdict(Status.NOT_RUN, "아직 안 해봄")
+        val tail = " (명령 전 ${LockState.korean(a.before)} → 후 ${LockState.korean(a.after)})"
+        return when {
+            a.confirmed -> Verdict(Status.OK, "${a.action.korean} 확인됨" + tail)
+            a.accepted && a.after == LockState.INVALID ->
+                Verdict(Status.PARTIAL, "명령은 받았지만 상태를 읽지 못해 확인 불가" + tail)
+            a.accepted -> Verdict(Status.FAIL, "명령은 받았지만 ${a.action.korean} 안 됨" + tail)
+            else -> Verdict(Status.FAIL, "차가 명령을 거부함" + tail)
+        }
+    }
     fun power(snaps: List<Reading>) = readable(snaps, Signals.POWER) { "값 $it (해외판 기준 0=끔, 1=ACC, 2=켜짐)" }
 
     fun gear(snaps: List<Reading>): Verdict {

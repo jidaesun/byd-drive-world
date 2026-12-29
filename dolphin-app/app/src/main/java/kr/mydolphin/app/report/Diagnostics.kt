@@ -10,7 +10,9 @@ import android.view.WindowManager
 import kr.mydolphin.app.adb.AdbClient
 import kr.mydolphin.app.adb.AdbKey
 import kr.mydolphin.app.probe.ProbeMain
+import kr.mydolphin.app.vehicle.BydDoorLock
 import kr.mydolphin.app.vehicle.BydVehicleReader
+import kr.mydolphin.app.vehicle.LockAttempt
 import kr.mydolphin.app.vehicle.Evaluator
 import kr.mydolphin.app.vehicle.Evaluator.Moment
 import kr.mydolphin.app.vehicle.Reading
@@ -33,6 +35,9 @@ class Diagnostics(context: Context) {
     private val carThread = HandlerThread("car").apply { start() }
     private val carHandler = Handler(carThread.looper)
     private val car by lazy { BydVehicleReader(app) }
+    private val doorLock by lazy { BydDoorLock(app) }
+    var lastLock: LockAttempt? = null
+        private set
 
     private val turnRecords = LinkedHashMap<TurnSignal, Map<String, Samples>>()
     private val moments = LinkedHashMap<Moment, List<Reading>>()
@@ -211,6 +216,21 @@ class Diagnostics(context: Context) {
         val detail = if (got.isEmpty()) "한 장도 받지 못함"
         else got.entries.joinToString { "채널 ${it.key}(방법 ${it.value})" } + " 저장"
         report.set("camera", if (got.size == 4) Status.OK else if (got.isEmpty()) Status.FAIL else Status.PARTIAL, detail)
+    }
+
+    // ---- 문 잠금 / 열림 (쓰기) ----
+
+    fun doorAction(action: LockAttempt.Action, progress: (String) -> Unit) {
+        progress("문 ${action.korean} 명령을 보내는 중… 차에서 직접 확인하세요.")
+        val a = try {
+            onCar(15_000) { doorLock.run(action) }
+        } catch (e: Exception) {
+            report.set("doorControl", Status.FAIL, "시간 초과 또는 오류: " + BydVehicleReader.describe(e))
+            return
+        }
+        lastLock = a
+        report.section("문 ${action.korean} 시도", a.log.joinToString("\n"))
+        Evaluator.lockAction(a).let { report.set("doorControl", it.status, it.detail) }
     }
 
     // ---- 블루투스 ----

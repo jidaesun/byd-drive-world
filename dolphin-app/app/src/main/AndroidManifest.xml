@@ -6,14 +6,12 @@
     <uses-permission android:name="android.permission.BLUETOOTH" />
 
     <!-- 차량 상태 읽기. 쓰기 권한(..._SET)은 선언하지 않는다. -->
-    <uses-permission android:name="android.permission.BYDAUTO_LIGHT_COMMON" />
     <uses-permission android:name="android.permission.BYDAUTO_LIGHT_GET" />
-    <uses-permission android:name="android.permission.BYDAUTO_BODYWORK_COMMON" />
     <uses-permission android:name="android.permission.BYDAUTO_BODYWORK_GET" />
-    <uses-permission android:name="android.permission.BYDAUTO_GEARBOX_COMMON" />
     <uses-permission android:name="android.permission.BYDAUTO_GEARBOX_GET" />
-    <uses-permission android:name="android.permission.BYDAUTO_DOOR_LOCK_COMMON" />
     <uses-permission android:name="android.permission.BYDAUTO_DOOR_LOCK_GET" />
+    <!-- 문 잠금/열림만 쓰기. 방향지시등·조향·제동·전조등 SET은 선언하지 않는다. -->
+    <uses-permission android:name="android.permission.BYDAUTO_DOOR_LOCK_SET" />
     <uses-permission android:name="android.permission.BYDAUTO_OTA_GET" />
     <uses-permission android:name="android.permission.BYDAUTO_POWER_GET" />
 

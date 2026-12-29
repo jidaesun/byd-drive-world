@@ -11,6 +11,7 @@ class Report {
         Item("turn", "방향지시등 읽기"), Item("camera", "카메라 1~4"),
         Item("door", "문 상태"), Item("lock", "잠금 상태"), Item("gear", "기어"), Item("power", "전원"),
         Item("rssi", "폰 신호 세기"),
+        Item("doorControl", "문 잠금·열림(시도)"),
     )
     private val sections = LinkedHashMap<String, String>()
 
