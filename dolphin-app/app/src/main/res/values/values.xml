@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">내 돌핀 진단</string>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101418</item>
+        <item name="android:statusBarColor">#101418</item>
+        <item name="android:navigationBarColor">#101418</item>
+        <item name="android:colorAccent">#4FC3F7</item>
+    </style>
+</resources>

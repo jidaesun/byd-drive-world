@@ -1,0 +1,11 @@
+.gradle/
+build/
+.kotlin/
+local.properties
+# 서명 키는 절대 올리지 않는다
+*.jks
+*.keystore
+keystore.properties
+# 차에서 가져온 진단 결과(사진 포함)도 올리지 않는다
+*.apk
+dolphin-diag-*
